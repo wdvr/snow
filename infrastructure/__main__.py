@@ -1931,6 +1931,33 @@ resort_snow_quality_integration = aws.apigateway.Integration(
     uri=api_handler_lambda.invoke_arn,
 )
 
+# Ride report resource: /api/v1/resorts/{resortId}/ride-report
+ride_report_resource = aws.apigateway.Resource(
+    f"{app_name}-resort-ride-report-resource-{environment}",
+    rest_api=api_gateway.id,
+    parent_id=resort_resource.id,
+    path_part="ride-report",
+)
+
+# GET /api/v1/resorts/{resortId}/ride-report
+ride_report_method = aws.apigateway.Method(
+    f"{app_name}-resort-ride-report-method-{environment}",
+    rest_api=api_gateway.id,
+    resource_id=ride_report_resource.id,
+    http_method="GET",
+    authorization="NONE",
+)
+
+ride_report_integration = aws.apigateway.Integration(
+    f"{app_name}-resort-ride-report-integration-{environment}",
+    rest_api=api_gateway.id,
+    resource_id=ride_report_resource.id,
+    http_method=ride_report_method.http_method,
+    integration_http_method="POST",
+    type="AWS_PROXY",
+    uri=api_handler_lambda.invoke_arn,
+)
+
 # Events resource: /api/v1/resorts/{resortId}/events
 events_resource = aws.apigateway.Resource(
     f"{app_name}-events-resource-{environment}",
@@ -2196,6 +2223,33 @@ snow_quality_batch_integration = aws.apigateway.Integration(
     rest_api=api_gateway.id,
     resource_id=snow_quality_batch_resource.id,
     http_method=snow_quality_batch_method.http_method,
+    integration_http_method="POST",
+    type="AWS_PROXY",
+    uri=api_handler_lambda.invoke_arn,
+)
+
+# Week strips resource: /api/v1/week-strips
+week_strips_resource = aws.apigateway.Resource(
+    f"{app_name}-week-strips-resource-{environment}",
+    rest_api=api_gateway.id,
+    parent_id=api_v1_resource.id,
+    path_part="week-strips",
+)
+
+# GET /api/v1/week-strips
+week_strips_method = aws.apigateway.Method(
+    f"{app_name}-week-strips-method-{environment}",
+    rest_api=api_gateway.id,
+    resource_id=week_strips_resource.id,
+    http_method="GET",
+    authorization="NONE",
+)
+
+week_strips_integration = aws.apigateway.Integration(
+    f"{app_name}-week-strips-integration-{environment}",
+    rest_api=api_gateway.id,
+    resource_id=week_strips_resource.id,
+    http_method=week_strips_method.http_method,
     integration_http_method="POST",
     type="AWS_PROXY",
     uri=api_handler_lambda.invoke_arn,
@@ -3331,6 +3385,7 @@ add_cors_options(
     "conditions-elevation", conditions_elevation_resource.id, api_gateway.id
 )
 add_cors_options("resort-snow-quality", resort_snow_quality_resource.id, api_gateway.id)
+add_cors_options("resort-ride-report", ride_report_resource.id, api_gateway.id)
 add_cors_options("events", events_resource.id, api_gateway.id)
 add_cors_options("event", event_resource.id, api_gateway.id)
 add_cors_options("timeline", timeline_resource.id, api_gateway.id)
@@ -3339,6 +3394,7 @@ add_cors_options("condition-reports", condition_reports_resource.id, api_gateway
 add_cors_options("condition-report", condition_report_resource.id, api_gateway.id)
 add_cors_options("batch-conditions", batch_conditions_resource.id, api_gateway.id)
 add_cors_options("snow-quality-batch", snow_quality_batch_resource.id, api_gateway.id)
+add_cors_options("week-strips", week_strips_resource.id, api_gateway.id)
 add_cors_options("recommendations", recommendations_resource.id, api_gateway.id)
 add_cors_options(
     "recommendations-best", recommendations_best_resource.id, api_gateway.id
@@ -3412,6 +3468,8 @@ api_deployment = aws.apigateway.Deployment(
             batch_conditions_integration.id,
             resort_snow_quality_integration.id,
             snow_quality_batch_integration.id,
+            ride_report_integration.id,
+            week_strips_integration.id,
             quality_explanations_integration.id,
             recommendations_integration.id,
             recommendations_best_integration.id,
