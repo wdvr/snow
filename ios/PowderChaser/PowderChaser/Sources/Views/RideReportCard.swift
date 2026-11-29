@@ -102,12 +102,18 @@ struct RideReportCard: View {
         .accessibilityLabel("Surface: \(surface.label)")
     }
 
+    private struct FactorChip: Identifiable {
+        let title: String
+        let value: String
+        var id: String { title }
+    }
+
     private func factorChips(_ factors: RideFactors) -> some View {
-        let chips: [(String, String)] = [
-            factors.freshNonRefrozenCm.map { ("Fresh (no refreeze)", fmtCm($0)) },
-            factors.snowDepthCm.map { ("Base depth", fmtCm($0)) },
-            factors.hoursSinceFreezeThaw.map { ("Last thaw-freeze", fmtHours($0)) },
-            factors.windGustKmh.map { ("Gusts", "\(Int($0.rounded())) km/h") },
+        let chips: [FactorChip] = [
+            factors.freshNonRefrozenCm.map { FactorChip(title: "Fresh (no refreeze)", value: fmtCm($0)) },
+            factors.snowDepthCm.map { FactorChip(title: "Base depth", value: fmtCm($0)) },
+            factors.hoursSinceFreezeThaw.map { FactorChip(title: "Last thaw-freeze", value: fmtHours($0)) },
+            factors.windGustKmh.map { FactorChip(title: "Gusts", value: "\(Int($0.rounded())) km/h") },
         ].compactMap { $0 }
 
         return Group {
@@ -116,10 +122,10 @@ struct RideReportCard: View {
                     columns: [GridItem(.adaptive(minimum: 130), alignment: .leading)],
                     alignment: .leading, spacing: 6
                 ) {
-                    ForEach(chips, id: \.0) { chip in
+                    ForEach(chips) { chip in
                         HStack(spacing: 4) {
-                            Text(chip.0).foregroundStyle(.secondary)
-                            Text(chip.1).fontWeight(.medium)
+                            Text(chip.title).foregroundStyle(.secondary)
+                            Text(chip.value).fontWeight(.medium)
                         }
                         .font(.caption)
                     }

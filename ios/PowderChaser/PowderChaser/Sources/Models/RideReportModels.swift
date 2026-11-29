@@ -36,14 +36,20 @@ struct SurfaceInfo: Codable {
     /// 0 (best, powder) to 1 (wet) for the surface rail marker.
     let position: Double
 
+    struct RailStop: Identifiable {
+        let key: String
+        let label: String
+        var id: String { key }
+    }
+
     /// The full rail, best to hardest, matching the backend scale.
-    static let railStops: [(key: String, label: String)] = [
-        ("powder", "Powder"),
-        ("packed_powder", "Packed Powder"),
-        ("packed", "Packed"),
-        ("granular", "Granular"),
-        ("icy", "Icy"),
-        ("wet", "Wet"),
+    static let railStops: [RailStop] = [
+        RailStop(key: "powder", label: "Powder"),
+        RailStop(key: "packed_powder", label: "Packed Powder"),
+        RailStop(key: "packed", label: "Packed"),
+        RailStop(key: "granular", label: "Granular"),
+        RailStop(key: "icy", label: "Icy"),
+        RailStop(key: "wet", label: "Wet"),
     ]
 }
 
