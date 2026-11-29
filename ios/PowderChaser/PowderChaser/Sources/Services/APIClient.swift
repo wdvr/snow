@@ -370,6 +370,51 @@ final class APIClient {
         }
     }
 
+    /// Fetch the ride report (surface verdict, alerts, 7-day outlook)
+    /// for a resort's deep page.
+    func getRideReport(for resortId: String) async throws -> RideReportResponse {
+        let url = baseURL.appendingPathComponent("api/v1/resorts/\(resortId)/ride-report")
+
+        return try await withCheckedThrowingContinuation { continuation in
+            session.request(url)
+                .validate()
+                .responseDecodable(of: RideReportResponse.self) { response in
+                    switch response.result {
+                    case .success(let report):
+                        continuation.resume(returning: report)
+                    case .failure(let error):
+                        continuation.resume(throwing: self.mapError(error))
+                    }
+                }
+        }
+    }
+
+    /// Fetch 7-day forecast strips for a batch of resorts (discovery rows).
+    func getWeekStrips(ids: [String]) async throws -> [String: WeekStrip] {
+        guard !ids.isEmpty else { return [:] }
+        var components = URLComponents(url: baseURL.appendingPathComponent("api/v1/week-strips"), resolvingAgainstBaseURL: false)!
+        components.queryItems = [
+            URLQueryItem(name: "ids", value: ids.joined(separator: ","))
+        ]
+
+        guard let url = components.url else {
+            throw APIError.invalidURL
+        }
+
+        return try await withCheckedThrowingContinuation { continuation in
+            session.request(url)
+                .validate()
+                .responseDecodable(of: WeekStripsResponse.self) { response in
+                    switch response.result {
+                    case .success(let decoded):
+                        continuation.resume(returning: decoded.strips)
+                    case .failure(let error):
+                        continuation.resume(throwing: self.mapError(error))
+                    }
+                }
+        }
+    }
+
     /// Fetch timeline data for a resort at a specific elevation
     func getTimeline(for resortId: String, elevation: ElevationLevel = .mid) async throws -> TimelineResponse {
         var components = URLComponents(url: baseURL.appendingPathComponent("api/v1/resorts/\(resortId)/timeline"), resolvingAgainstBaseURL: false)!

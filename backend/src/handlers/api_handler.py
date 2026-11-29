@@ -43,6 +43,8 @@ from services.condition_report_service import ConditionReportService
 from services.daily_history_service import DailyHistoryService
 from services.ml_scorer import raw_score_to_quality
 from services.openmeteo_service import OpenMeteoService
+from services.forecast_outlook_service import fetch_outlook, fetch_week_strips
+from services.ride_report_service import build_alerts, build_ride_report
 from services.quality_explanation_service import (
     generate_overall_explanation,
     generate_quality_explanation,
@@ -1464,6 +1466,122 @@ async def get_snow_quality_summary(resort_id: str, response: Response):
         )
 
 
+
+@app.get("/api/v1/resorts/{resort_id}/ride-report")
+async def get_ride_report(resort_id: str, response: Response):
+    """Slopes-style ride report for the home-resort (deep) page.
+
+    Surface classification + narrative verdict derived from our own
+    freeze-thaw analytics, plus a 7-day outlook with overnight/daytime
+    snowfall split, wind gusts and freezing level, and weather-note alerts.
+    """
+    _validate_resource_id(resort_id, "resort_id")
+    _note_demand(resort_id)
+    try:
+        resort = _get_resort_cached(resort_id)
+        if not resort:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="Resort not found",
+            )
+
+        conditions = get_weather_service().get_latest_conditions_all_elevations(
+            resort_id
+        )
+        representative = None
+        for pref in ["mid", "top", "base"]:
+            for c in conditions or []:
+                if c.elevation_level == pref:
+                    representative = c
+                    break
+            if representative:
+                break
+        if representative is None and conditions:
+            representative = conditions[0]
+
+        report = build_ride_report(representative) if representative else None
+        if report and representative and representative.quality_score is not None:
+            report["factors"]["snow_score"] = score_to_100(
+                representative.quality_score
+            )
+
+        outlook: list = []
+        from services.weekend_ranking_service import _forecast_point
+
+        point = _forecast_point(resort)
+        if point is not None and point.latitude is not None:
+            outlook = fetch_outlook(
+                point.latitude,
+                point.longitude,
+                point.elevation_meters,
+                resort.timezone,
+                days=7,
+            )
+
+        base_point = resort.base_elevation
+        top_point = resort.top_elevation
+        alerts = (
+            build_alerts(
+                representative,
+                outlook,
+                base_elevation_m=(
+                    base_point.elevation_meters if base_point else None
+                ),
+                summit_elevation_m=(
+                    top_point.elevation_meters if top_point else None
+                ),
+            )
+            if representative
+            else []
+        )
+
+        response.headers["Cache-Control"] = CACHE_CONTROL_PUBLIC_LONG
+        return {
+            "resort_id": resort_id,
+            "ride_report": report,
+            "alerts": alerts,
+            "outlook": outlook,
+        }
+
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error("Ride report error for %s: %s", resort_id, e, exc_info=True)
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Failed to retrieve ride report",
+        )
+
+
+@app.get("/api/v1/week-strips")
+async def get_week_strips(response: Response, ids: str = Query(...)):
+    """7-day glanceable forecast strips for discovery list rows.
+
+    Query param: ids = comma-separated resort ids (max 60). Returns
+    {strips: {resort_id: {days: [{date, snowfall_cm, gust_max_kmh,
+    temp_max_c, temp_min_c}]}}}. Unknown ids are skipped.
+    """
+    try:
+        id_list = [i.strip() for i in ids.split(",") if i.strip()][:60]
+        resorts = []
+        for rid in id_list:
+            _validate_resource_id(rid, "resort_id")
+            resort = _get_resort_cached(rid)
+            if resort:
+                resorts.append(resort)
+        strips = fetch_week_strips(resorts, days=7)
+        response.headers["Cache-Control"] = CACHE_CONTROL_PUBLIC_LONG
+        return {"strips": strips}
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error("Week strips error: %s", e, exc_info=True)
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Failed to retrieve week strips",
+        )
+
+
 @app.get("/api/v1/resorts/{resort_id}/history")
 async def get_resort_history(
     resort_id: str,
@@ -1546,6 +1664,20 @@ async def get_resort_history(
             logger.warning(
                 "Failed to get accumulated season total for %s: %s", resort_id, e
             )
+
+        # Season progress vs a typical full season (static average annual
+        # snowfall). This is NOT a to-date median: it answers "how much of a
+        # normal season has fallen so far", labelled as such in the app.
+        typical_cm = getattr(resort, "annual_snowfall_cm", None)
+        if typical_cm:
+            total_cm = season_summary.get(
+                "total_season_snowfall_cm_accumulated"
+            ) or season_summary.get("total_snowfall_cm")
+            if total_cm is not None:
+                season_summary["typical_season_total_cm"] = typical_cm
+                season_summary["pct_of_typical_season"] = round(
+                    float(total_cm) / float(typical_cm) * 100, 1
+                )
 
         # Set cache headers - 1 hour
         response.headers["Cache-Control"] = CACHE_CONTROL_PUBLIC_LONG

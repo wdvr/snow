@@ -48,6 +48,11 @@ struct SeasonSummary: Codable {
     let avgQualityScore: Double?
     let bestDay: DailySnowHistory?
     let daysTracked: Int
+    /// Static average full-season snowfall for the resort, when known.
+    let typicalSeasonTotalCm: Double?
+    /// Season total as a percent of a typical FULL season (not a to-date
+    /// median). Labelled as such in the UI.
+    let pctOfTypicalSeason: Double?
 
     enum CodingKeys: String, CodingKey {
         case totalSnowfallCm = "total_snowfall_cm"
@@ -55,6 +60,8 @@ struct SeasonSummary: Codable {
         case avgQualityScore = "avg_quality_score"
         case bestDay = "best_day"
         case daysTracked = "days_tracked"
+        case typicalSeasonTotalCm = "typical_season_total_cm"
+        case pctOfTypicalSeason = "pct_of_typical_season"
     }
 }
 

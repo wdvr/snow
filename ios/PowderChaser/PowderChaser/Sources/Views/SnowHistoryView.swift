@@ -107,6 +107,9 @@ struct SnowHistoryView: View {
                 statItem(title: "Avg Quality", value: String(format: "%.1f", avg))
             }
             statItem(title: "Days Tracked", value: "\(summary.daysTracked)")
+            if let pct = summary.pctOfTypicalSeason {
+                statItem(title: "Of Typical Season", value: String(format: "%.0f%%", pct))
+            }
         }
         .font(.caption)
     }

@@ -514,6 +514,24 @@ def process_elevation_point(
                     quality_score=weather_condition.quality_score,
                     snow_quality=snow_quality_str,
                     wind_speed_kmh=weather_condition.wind_speed_kmh,
+                    fresh_snow_cm=getattr(
+                        weather_condition, "fresh_snow_cm", None
+                    ),
+                    surface_class=_surface_class_for(weather_condition),
+                    ots_base_depth_cm=(
+                        scraped_data.base_depth_cm
+                        if scraped_data is not None
+                        else None
+                    ),
+                    ots_summit_depth_cm=(
+                        scraped_data.summit_depth_cm
+                        if scraped_data is not None
+                        else None
+                    ),
+                    lifts_open=getattr(weather_condition, "lifts_open", None),
+                    lifts_total=getattr(weather_condition, "lifts_total", None),
+                    runs_open=getattr(weather_condition, "runs_open", None),
+                    runs_total=getattr(weather_condition, "runs_total", None),
                 )
             except Exception as hist_err:
                 logger.warning(
@@ -532,6 +550,18 @@ def process_elevation_point(
         )
 
     return result
+
+
+
+
+def _surface_class_for(condition) -> str | None:
+    """Surface classification for the daily archive (best effort)."""
+    try:
+        from services.ride_report_service import classify_surface
+
+        return classify_surface(condition)["key"]
+    except Exception:
+        return None
 
 
 # Minimum time buffer before timeout (60 seconds)

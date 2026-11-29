@@ -66,6 +66,7 @@ struct ResortListView: View {
     @State private var passFilter: PassFilter = .all
     @State private var seasonFilter: SeasonFilter = .all
     @State private var visibleResortIds: Set<String> = []
+    @State private var weekStrips: [String: WeekStrip] = [:]
     @AppStorage("selectedRegionFilter") private var savedRegionFilter: String = ""
     @AppStorage("resortSortOption") private var savedSortOption: String = "Name"
     @AppStorage("selectedPassFilter") private var savedPassFilter: String = "All"
@@ -324,7 +325,8 @@ struct ResortListView: View {
                                     resort: resort,
                                     showDistance: sortOption == .distance,
                                     userLocation: locationManager.userLocation,
-                                    useMetric: useMetricDistance
+                                    useMetric: useMetricDistance,
+                                    weekStrip: weekStrips[resort.id]
                                 )
                             }
                             .buttonStyle(PlainButtonStyle())
@@ -369,6 +371,13 @@ struct ResortListView: View {
                     let topIds = Array(filteredResorts.prefix(max(visibleResortIds.count + 20, 30)).map(\.id))
                     await snowConditionsManager.refreshData(visibleResortIds: topIds)
                     NSLog("[Refresh] .refreshable closure END — spinner should dismiss now")
+                }
+                .task(id: filteredResorts.prefix(40).map(\.id).joined(separator: ",")) {
+                    let ids = Array(filteredResorts.prefix(40).map(\.id))
+                    guard !ids.isEmpty else { return }
+                    if let fetched = try? await APIClient.shared.getWeekStrips(ids: ids) {
+                        weekStrips = fetched
+                    }
                 }
                 .overlay {
                     if filteredResorts.isEmpty && !snowConditionsManager.resorts.isEmpty {
@@ -502,6 +511,7 @@ struct ResortRowView: View {
     var showDistance: Bool = false
     var userLocation: CLLocation? = nil
     var useMetric: Bool = true
+    var weekStrip: WeekStrip? = nil
     @EnvironmentObject private var snowConditionsManager: SnowConditionsManager
     @EnvironmentObject private var userPreferencesManager: UserPreferencesManager
 
@@ -675,6 +685,11 @@ struct ResortRowView: View {
                     .foregroundStyle(.secondary)
                     .lineLimit(seasonDisplay?.isClosed == true ? 1 : 2)
                     .truncationMode(.tail)
+            }
+
+            // 7-day forecast strip (glanceable, discovery only)
+            if let strip = weekStrip, strip.totalCm > 0 {
+                WeekStripView(strip: strip)
             }
         }
         .cardStyle()

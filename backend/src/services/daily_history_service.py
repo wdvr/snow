@@ -28,6 +28,14 @@ class DailyHistoryService:
         quality_score: float | None,
         snow_quality: str,
         wind_speed_kmh: float | None = None,
+        fresh_snow_cm: float | None = None,
+        surface_class: str | None = None,
+        ots_base_depth_cm: float | None = None,
+        ots_summit_depth_cm: float | None = None,
+        lifts_open: int | None = None,
+        lifts_total: int | None = None,
+        runs_open: int | None = None,
+        runs_total: int | None = None,
     ) -> bool:
         """Record or update the daily snapshot for a resort.
 
@@ -50,6 +58,29 @@ class DailyHistoryService:
                 item["quality_score"] = Decimal(str(round(quality_score, 2)))
             if wind_speed_kmh is not None:
                 item["wind_speed_kmh"] = Decimal(str(round(wind_speed_kmh, 1)))
+            # Widened archive fields (2026-11-29 hillclimb): captured now
+            # because history cannot be backfilled later. Optional, so older
+            # writers and reads are unaffected.
+            if fresh_snow_cm is not None:
+                item["fresh_snow_cm"] = Decimal(str(round(fresh_snow_cm, 1)))
+            if surface_class is not None:
+                item["surface_class"] = surface_class
+            if ots_base_depth_cm is not None:
+                item["ots_base_depth_cm"] = Decimal(
+                    str(round(ots_base_depth_cm, 1))
+                )
+            if ots_summit_depth_cm is not None:
+                item["ots_summit_depth_cm"] = Decimal(
+                    str(round(ots_summit_depth_cm, 1))
+                )
+            for key, value in (
+                ("lifts_open", lifts_open),
+                ("lifts_total", lifts_total),
+                ("runs_open", runs_open),
+                ("runs_total", runs_total),
+            ):
+                if value is not None:
+                    item[key] = int(value)
 
             self.table.put_item(Item=item)
             return True
