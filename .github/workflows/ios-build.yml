@@ -61,6 +61,11 @@ jobs:
     - name: Install XcodeGen
       run: which xcodegen || brew install xcodegen
 
+    - name: Write GlitchTip DSN (public ingest key)
+      run: |
+        mkdir -p ios/Config
+        printf 'SNOW_GLITCHTIP_DSN = https:/$()/e0315e4e-dc2b-4f55-a013-c403b6a85249@crash.thelittleone.rocks/3\n' > ios/Config/GlitchTip.local.xcconfig
+
     - name: Generate Xcode project
       run: |
         cd ios

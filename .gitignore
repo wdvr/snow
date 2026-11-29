@@ -166,3 +166,6 @@ ios/screenshots/
 
 # Large data files (regenerate locally)
 backend/data/resorts_merged.json
+
+# GlitchTip (self-hosted Sentry) DSN: real value only in the local xcconfig, written by the ship pipeline
+ios/Config/GlitchTip.local.xcconfig

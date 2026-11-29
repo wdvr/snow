@@ -204,6 +204,7 @@ class SnowConditionsManager: ObservableObject {
             cacheService.cacheSnowQualitySummaries(self.snowQualitySummaries)
         }
 
+        CrashTracking.breadcrumb(category: "snow.verdict", message: "snow quality summaries computed", data: ["count": totalLoaded])
         managerLog.debug("fetchAllSnowQualitySummaries: Complete. Loaded \(totalLoaded) summaries total")
     }
 
@@ -261,6 +262,7 @@ class SnowConditionsManager: ObservableObject {
         }
 
         let refreshStart = CFAbsoluteTimeGetCurrent()
+        CrashTracking.breadcrumb(category: "snow.refresh", message: "refresh started")
         NSLog("[Refresh] Starting")
         lastRefreshTime = Date()
 

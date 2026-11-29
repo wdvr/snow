@@ -16,6 +16,8 @@
 		106688640CF680032FB66C92 /* Managers.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCF3C7BC5068669C74C58714 /* Managers.swift */; };
 		1285E9E7A2BE2CFCE9AE1A7C /* AppUpdateService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B393D99E4A6D6E56602F08B0 /* AppUpdateService.swift */; };
 		13E645F1826BD192ADED6D6F /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = A7FD8D74BE41579461000880 /* FirebaseAnalytics */; };
+		5A17C0DE2026112800000003 /* Sentry in Frameworks */ = {isa = PBXBuildFile; productRef = 5A17C0DE2026112800000002 /* Sentry */; };
+		5A17C0DE2026112800000005 /* CrashTracking.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A17C0DE2026112800000004 /* CrashTracking.swift */; };
 		148DDFFAF3CC56EC13D28FD8 /* AuthenticationViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2E77E53AA5CC8FDF76ED994 /* AuthenticationViews.swift */; };
 		1A726A5B579A148F06BCE6E0 /* TimelineData.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBAABA8ABDCBB2318602CB0B /* TimelineData.swift */; };
 		1AE8D4E30C00D5F5C1641AAE /* APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16D4E0FECC8D37C8B0052266 /* APIClient.swift */; };
@@ -207,6 +209,8 @@
 		920315AE23D3D570A6349659 /* CacheService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CacheService.swift; sourceTree = "<group>"; };
 		9227F9E2467867AD92765440 /* DemoDataService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoDataService.swift; sourceTree = "<group>"; };
 		93D5866088AC9A4F48053795 /* AnalyticsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyticsService.swift; sourceTree = "<group>"; };
+		5A17C0DE2026112800000004 /* CrashTracking.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CrashTracking.swift; sourceTree = "<group>"; };
+		5A17C0DE2026112800000006 /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config/Base.xcconfig; sourceTree = "<group>"; };
 		94B077BA7D560D2B7EB375FC /* ConditionReportViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConditionReportViewModel.swift; sourceTree = "<group>"; };
 		9510679C0B1D330FD796C1A4 /* FavoriteResortsWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoriteResortsWidget.swift; sourceTree = "<group>"; };
 		96A41C25F032E5E830817543 /* ForceUpdateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForceUpdateView.swift; sourceTree = "<group>"; };
@@ -260,6 +264,7 @@
 				913EF26FE824CEEB342190D1 /* KeychainSwift in Frameworks */,
 				13E645F1826BD192ADED6D6F /* FirebaseAnalytics in Frameworks */,
 				EEE1D274C3A5861E38AE904F /* FirebaseCrashlytics in Frameworks */,
+				5A17C0DE2026112800000003 /* Sentry in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -350,6 +355,7 @@
 		464FB92AEE71A89331DB9D77 = {
 			isa = PBXGroup;
 			children = (
+				5A17C0DE2026112800000006 /* Base.xcconfig */,
 				7B91DA111FCDC8FD30603E53 /* PowderChaserTests */,
 				4260AFBBF05177165BB58F17 /* PowderChaserUITests */,
 				AC62C62074AF3BCF3D1C1F0F /* PowderChaserWidget */,
@@ -437,6 +443,7 @@
 			isa = PBXGroup;
 			children = (
 				93D5866088AC9A4F48053795 /* AnalyticsService.swift */,
+				5A17C0DE2026112800000004 /* CrashTracking.swift */,
 				16D4E0FECC8D37C8B0052266 /* APIClient.swift */,
 				B393D99E4A6D6E56602F08B0 /* AppUpdateService.swift */,
 				AA2B7168D95A5F073D1B0F22 /* AuthenticationService.swift */,
@@ -535,6 +542,7 @@
 				7492F8FF050DAFD045264C25 /* KeychainSwift */,
 				A7FD8D74BE41579461000880 /* FirebaseAnalytics */,
 				2AEA7302E0A88A05D2D79270 /* FirebaseCrashlytics */,
+				5A17C0DE2026112800000002 /* Sentry */,
 			);
 			productName = PowderChaser;
 			productReference = 1244F914F81649B40BD96C00 /* PowderChaser.app */;
@@ -601,6 +609,7 @@
 				746BD2EF857351F2251CD820 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */,
 				67D3BDF69D4F1F8DD7B30866 /* XCRemoteSwiftPackageReference "keychain-swift" */,
 				5413B05F94E49F95848F8A34 /* XCRemoteSwiftPackageReference "Nuke" */,
+				5A17C0DE2026112800000001 /* XCRemoteSwiftPackageReference "sentry-cocoa" */,
 			);
 			preferredProjectObjectVersion = 77;
 			projectDirPath = "";
@@ -689,6 +698,7 @@
 				1AE8D4E30C00D5F5C1641AAE /* APIClient.swift in Sources */,
 				FC6A9DEEBF9C42FD39B9F83F /* AccessibilityIdentifiers.swift in Sources */,
 				358B9D382F34EF3863C7F7B7 /* AnalyticsService.swift in Sources */,
+				5A17C0DE2026112800000005 /* CrashTracking.swift in Sources */,
 				CA7E61289E6DED93199EFAD9 /* AppBackground.swift in Sources */,
 				2EB66C75531DF71C6F98EA50 /* AppIconPickerView.swift in Sources */,
 				1285E9E7A2BE2CFCE9AE1A7C /* AppUpdateService.swift in Sources */,
@@ -949,6 +959,7 @@
 		};
 		7716B8C494CEB4FD44A3E1B8 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 5A17C0DE2026112800000006 /* Base.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
@@ -1027,6 +1038,7 @@
 		};
 		A4228AB454AD0233B03C992F /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 5A17C0DE2026112800000006 /* Base.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
@@ -1210,6 +1222,14 @@
 				minimumVersion = 5.8.0;
 			};
 		};
+		5A17C0DE2026112800000001 /* XCRemoteSwiftPackageReference "sentry-cocoa" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/getsentry/sentry-cocoa";
+			requirement = {
+				kind = exactVersion;
+				version = 8.58.4;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -1252,6 +1272,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = B37977F2FB8028445E147828 /* XCRemoteSwiftPackageReference "Alamofire" */;
 			productName = Alamofire;
+		};
+		5A17C0DE2026112800000002 /* Sentry */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5A17C0DE2026112800000001 /* XCRemoteSwiftPackageReference "sentry-cocoa" */;
+			productName = Sentry;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

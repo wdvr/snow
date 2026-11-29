@@ -1,4 +1,8 @@
 name: PowderChaser
+configFiles:
+  Debug: Config/Base.xcconfig
+  Release: Config/Base.xcconfig
+
 options:
   bundleIdPrefix: com.wouterdevriendt
   deploymentTarget:
@@ -37,6 +41,9 @@ packages:
   Firebase:
     url: https://github.com/firebase/firebase-ios-sdk.git
     from: 11.0.0
+  Sentry:
+    url: https://github.com/getsentry/sentry-cocoa
+    exactVersion: 8.58.4
 
 targets:
   PowderChaser:
@@ -86,6 +93,8 @@ targets:
         product: FirebaseAnalytics
       - package: Firebase
         product: FirebaseCrashlytics
+      - package: Sentry
+        product: Sentry
       - target: PowderChaserWidgetExtension
     postBuildScripts:
       - script: |
@@ -120,6 +129,8 @@ targets:
         NSLocationWhenInUseUsageDescription: "Powder Chaser uses your location to show nearby ski resorts and calculate distances to resorts."
         # App Store compliance
         ITSAppUsesNonExemptEncryption: false
+        # GlitchTip (self-hosted Sentry) DSN, from Config/Base.xcconfig (real value in git-ignored GlitchTip.local.xcconfig)
+        SnowGlitchTipDSN: "$(SNOW_GLITCHTIP_DSN)"
         # Google Sign-In configuration
         GIDClientID: 269334695221-p2i31pdp3n7ms7o7rpf6cb3vsdmc4ohs.apps.googleusercontent.com
         CFBundleURLTypes:

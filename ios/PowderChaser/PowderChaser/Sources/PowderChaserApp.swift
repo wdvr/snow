@@ -42,6 +42,9 @@ struct PowderChaserApp: App {
     @State private var showOnboarding = false
 
     init() {
+        // Self-hosted GlitchTip (Sentry) crash/performance telemetry; no-op without a DSN
+        CrashTracking.start()
+
         // Initialize Firebase Analytics & Crashlytics
         AnalyticsService.shared.configure()
 
