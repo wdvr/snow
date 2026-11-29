@@ -104,6 +104,9 @@ struct ResortDetailView: View {
                         noDataCard
                     }
 
+                    // How it Rides + outlook (home-resort depth)
+                    RideReportCard(resortId: resort.id)
+
                     // Elevation profile and resort details
                     if !conditions.isEmpty {
                         ElevationProfileView(

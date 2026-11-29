@@ -51,6 +51,7 @@
 		6B87199154554C8C17C20B33 /* VerificationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6615B32842326F509079C19D /* VerificationTests.swift */; };
 		6C37E94B4D251CDFE01CAA7A /* NotificationHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E59A14D63261D3F4B394636 /* NotificationHistoryView.swift */; };
 		746A932ABF93FDCD305CA3C6 /* SnowHistoryModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 288892794C30488D590E9E1C /* SnowHistoryModels.swift */; };
+		5BEA541E72784C7F88DB76C3 /* RideReportModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51B7C177FDA64BE9BA9007F7 /* RideReportModels.swift */; };
 		76086D2D7C2C7608CA4AFA65 /* ComparisonViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 461F1E19D2D47E735DBAC34C /* ComparisonViewModel.swift */; };
 		76204A807DB09D5EE74DA021 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 154079A6BFE0EC183D69CFED /* Assets.xcassets */; };
 		763960A5011E1C0D5F6BB992 /* RegionFilterSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2587BDF71C2A1EDC54337B7E /* RegionFilterSettingsView.swift */; };
@@ -67,6 +68,7 @@
 		9F7A9EC98AF452D9EA4F1932 /* FavoriteResortsWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9510679C0B1D330FD796C1A4 /* FavoriteResortsWidget.swift */; };
 		A1C42B876DDBE4BA54A3364D /* ClusteredMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 887A38A0932830A6853E4820 /* ClusteredMapView.swift */; };
 		A3FA7AF1D19C7F6471FAB16B /* ResortDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3DEE5D7D231F8D507BCC844 /* ResortDetailView.swift */; };
+		62BD1CFBBE674DE5B57057D7 /* RideReportCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7618293749FA4EA1B3D98E38 /* RideReportCard.swift */; };
 		AC1E87E5B6E13BC84D859085 /* TrailMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F6B5ED084E68A409D2EE926 /* TrailMapView.swift */; };
 		AD5B7FDE74297C2CBBBD999E /* ConditionReportViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94B077BA7D560D2B7EB375FC /* ConditionReportViewModel.swift */; };
 		ADA9A5D3FF7B65ABEA4E7E55 /* TimelineView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79A5AAE382EE96C48575438E /* TimelineView.swift */; };
@@ -166,6 +168,7 @@
 		26FC029375EC04AB25E469B0 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		284CE220A6D7ACFDF8385C87 /* UITestHelpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UITestHelpers.swift; sourceTree = "<group>"; };
 		288892794C30488D590E9E1C /* SnowHistoryModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SnowHistoryModels.swift; sourceTree = "<group>"; };
+		51B7C177FDA64BE9BA9007F7 /* RideReportModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RideReportModels.swift; sourceTree = "<group>"; };
 		2A11F4A2F42274417230F96C /* AppStoreScreenshotTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStoreScreenshotTests.swift; sourceTree = "<group>"; };
 		2A5203E5EA14848405C1C1E7 /* OfflineBanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OfflineBanner.swift; sourceTree = "<group>"; };
 		31592C1CB738044AB11E23FA /* pl */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = pl; path = pl.lproj/Localizable.strings; sourceTree = "<group>"; };
@@ -232,6 +235,7 @@
 		CDF9306D6BBB9E8C227DFC9B /* AppBackground.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppBackground.swift; sourceTree = "<group>"; };
 		D122D4935DA5E66786BEDA75 /* nl */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = nl; path = nl.lproj/Localizable.strings; sourceTree = "<group>"; };
 		D3DEE5D7D231F8D507BCC844 /* ResortDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResortDetailView.swift; sourceTree = "<group>"; };
+		7618293749FA4EA1B3D98E38 /* RideReportCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RideReportCard.swift; sourceTree = "<group>"; };
 		D5CD6A3EBCF61BE0AD9B7292 /* PowderChaserWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PowderChaserWidget.entitlements; sourceTree = "<group>"; };
 		D6D85F555E27CA12F5FB238D /* PowderChaserUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PowderChaserUITests.swift; sourceTree = "<group>"; };
 		DBAABA8ABDCBB2318602CB0B /* TimelineData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimelineData.swift; sourceTree = "<group>"; };
@@ -280,6 +284,7 @@
 				798960813C9FA22D37C18A32 /* Region.swift */,
 				590F19E3D19CEF6B71EA73B9 /* Resort.swift */,
 				288892794C30488D590E9E1C /* SnowHistoryModels.swift */,
+				51B7C177FDA64BE9BA9007F7 /* RideReportModels.swift */,
 				DBAABA8ABDCBB2318602CB0B /* TimelineData.swift */,
 				441B10525A0E44721E6BD048 /* WeatherCondition.swift */,
 			);
@@ -323,6 +328,7 @@
 				2587BDF71C2A1EDC54337B7E /* RegionFilterSettingsView.swift */,
 				E7E1C6B1ED2A87772BB4C9E7 /* ResortComparisonView.swift */,
 				D3DEE5D7D231F8D507BCC844 /* ResortDetailView.swift */,
+				7618293749FA4EA1B3D98E38 /* RideReportCard.swift */,
 				CB3C4EE0D2FB02D3D99A8BBA /* ResortListView.swift */,
 				C800F2EBC8EAAD35E146FD68 /* ResortMapView.swift */,
 				10CFEA3571858A33CEED82DC /* SettingsView.swift */,
@@ -746,10 +752,12 @@
 				299A31EBAD67C623D54B4D24 /* Resort.swift in Sources */,
 				772073CA3D3111CD41851FC0 /* ResortComparisonView.swift in Sources */,
 				A3FA7AF1D19C7F6471FAB16B /* ResortDetailView.swift in Sources */,
+				62BD1CFBBE674DE5B57057D7 /* RideReportCard.swift in Sources */,
 				2B966FC41D636C4F6D32822E /* ResortListView.swift in Sources */,
 				87956525477ABBA7AFE17032 /* ResortMapView.swift in Sources */,
 				5956F8E9D9EE0A9F5E71E291 /* SettingsView.swift in Sources */,
 				746A932ABF93FDCD305CA3C6 /* SnowHistoryModels.swift in Sources */,
+				5BEA541E72784C7F88DB76C3 /* RideReportModels.swift in Sources */,
 				293D5049BD459E35C272EBA4 /* SnowHistoryView.swift in Sources */,
 				57679F7399DC5AEB8BF88F36 /* SnowHistoryViewModel.swift in Sources */,
 				C991AEEEEDBFD0113C2E0328 /* SplashView.swift in Sources */,
@@ -838,7 +846,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 2.2.0;
+				MARKETING_VERSION = 2.2.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.wouterdevriendt.snowtracker;
 				PRODUCT_MODULE_NAME = PowderChaser;
 				PRODUCT_NAME = "Powder Chaser";
@@ -902,7 +910,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 2.2.0;
+				MARKETING_VERSION = 2.2.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.wouterdevriendt.snowtracker.widget;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -947,7 +955,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 2.2.0;
+				MARKETING_VERSION = 2.2.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.wouterdevriendt.snowtracker;
 				PRODUCT_MODULE_NAME = PowderChaser;
 				PRODUCT_NAME = "Powder Chaser";
@@ -1116,7 +1124,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 2.2.0;
+				MARKETING_VERSION = 2.2.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.wouterdevriendt.snowtracker.widget;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
