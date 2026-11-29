@@ -209,6 +209,7 @@ struct ResortDetailView: View {
                 resortName: resort.name,
                 region: resort.inferredRegion.rawValue
             )
+            CrashTracking.breadcrumb(category: "snow.resort", message: "resort selected", data: ["id": resort.id, "name": resort.name])
         }
         .onDisappear {
             AnalyticsService.shared.trackScreenExit("ResortDetail")

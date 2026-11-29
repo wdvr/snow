@@ -1,0 +1,5 @@
+// Copy to GlitchTip.local.xcconfig (git-ignored) and fill in the real DSN.
+// The ship pipeline writes this file; do NOT commit the real file.
+// Escape "//" as "/$()/" or xcconfig treats it as a comment:
+// SNOW_GLITCHTIP_DSN = https:/$()/<public-key>@crash.thelittleone.rocks/3
+SNOW_GLITCHTIP_DSN =

@@ -1,0 +1,11 @@
+// Shared base config for the PowderChaser app (wired via project.yml configFiles
+// and the checked-in project.pbxproj baseConfigurationReference).
+//
+// GlitchTip (self-hosted Sentry) DSN for crash/performance telemetry.
+// The public key + ingest host only (crash.thelittleone.rocks); the real value
+// lives in the git-ignored GlitchTip.local.xcconfig in this same folder, written
+// by the ship pipeline. Empty = telemetry fully off, app builds/runs unchanged.
+// NOTE: in an xcconfig a literal "//" starts a comment, so the local file must
+// escape the DSN scheme as:  SNOW_GLITCHTIP_DSN = https:/$()/...
+SNOW_GLITCHTIP_DSN =
+#include? "GlitchTip.local.xcconfig"
