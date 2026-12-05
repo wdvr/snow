@@ -16,12 +16,13 @@ struct WatchConditionsAPI: Sendable {
         return URLSession(configuration: config)
     }()
 
-    func fetchConditions(for resortIds: [String]) async throws -> [String: WatchConditionsUpdate] {
+    /// `apiBaseURL` is the backend the phone uses (see `WatchSyncPayload.apiBaseURL`).
+    func fetchConditions(for resortIds: [String], apiBaseURL: String? = nil) async throws -> [String: WatchConditionsUpdate] {
         let ids = Array(resortIds.prefix(Self.maxBatchSize))
         guard !ids.isEmpty else { return [:] }
 
         var components = URLComponents(
-            url: Self.baseURL.appendingPathComponent("api/v1/snow-quality/batch"),
+            url: (apiBaseURL.flatMap(URL.init(string:)) ?? Self.baseURL).appendingPathComponent("api/v1/snow-quality/batch"),
             resolvingAgainstBaseURL: false
         )!
         components.queryItems = [URLQueryItem(name: "resort_ids", value: ids.joined(separator: ","))]

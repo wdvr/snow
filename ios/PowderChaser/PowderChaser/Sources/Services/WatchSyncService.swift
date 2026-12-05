@@ -36,7 +36,8 @@ final class WatchSyncService: NSObject {
                 favoriteIds: favorites,
                 resorts: resorts,
                 summaries: summaries,
-                units: units
+                units: units,
+                apiBaseURL: AppConfiguration.shared.apiBaseURL.absoluteString
             ))
         }
     }
@@ -49,6 +50,7 @@ final class WatchSyncService: NSObject {
         resorts: [Resort],
         summaries: [String: SnowQualitySummaryLight],
         units: UnitPreferences,
+        apiBaseURL: String? = nil,
         now: Date = Date()
     ) -> WatchSyncPayload {
         let resortsById = Dictionary(resorts.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
@@ -77,7 +79,8 @@ final class WatchSyncService: NSObject {
                 fahrenheit: units.temperature == .fahrenheit,
                 inches: units.snowDepth == .inches
             ),
-            sentAt: now
+            sentAt: now,
+            apiBaseURL: apiBaseURL
         )
     }
 

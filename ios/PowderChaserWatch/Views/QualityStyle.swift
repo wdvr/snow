@@ -13,6 +13,7 @@ extension WatchSnowQuality {
         case .poor: return Color(red: 0.9, green: 0.4, blue: 0.15)
         case .bad: return .red
         case .horrible: return Color(white: 0.75)
+        case .outOfSeason: return Color(white: 0.6)
         case .unknown: return .gray
         }
     }

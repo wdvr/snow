@@ -44,7 +44,7 @@ final class WatchStore: NSObject, ObservableObject {
         isRefreshing = true
         defer { isRefreshing = false }
         do {
-            let fresh = try await api.fetchConditions(for: current.favoriteIds)
+            let fresh = try await api.fetchConditions(for: current.favoriteIds, apiBaseURL: current.apiBaseURL)
             // The phone may have sent a new payload while the request was in flight.
             apply((payload ?? current).merging(fresh: fresh, at: Date()))
             lastRefreshFailed = false

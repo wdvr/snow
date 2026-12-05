@@ -34,6 +34,9 @@ struct WatchSyncPayload: Codable, Equatable, Sendable {
     var resorts: [WatchResortSnapshot]
     var units: WatchUnits
     var sentAt: Date
+    /// The API the phone uses (staging on TestFlight), so the watch refreshes
+    /// from the same backend. Nil means production.
+    var apiBaseURL: String?
 
     /// Favorites ranked best snow first (backend quality, then fresh snow, then name).
     var rankedResorts: [WatchResortSnapshot] {
@@ -54,7 +57,7 @@ struct WatchSyncPayload: Codable, Equatable, Sendable {
     /// True when the phone has nothing new to tell the watch (ignores `sentAt`).
     func hasSameContent(as other: WatchSyncPayload) -> Bool {
         version == other.version && favoriteIds == other.favoriteIds
-            && resorts == other.resorts && units == other.units
+            && resorts == other.resorts && units == other.units && apiBaseURL == other.apiBaseURL
     }
 
     /// Replaces condition values with fresher ones fetched by the watch, keeping
@@ -64,6 +67,8 @@ struct WatchSyncPayload: Codable, Equatable, Sendable {
         var copy = self
         copy.resorts = resorts.map { resort in
             guard let update = fresh[resort.resortId] else { return resort }
+            // A cached batch can be older than what the watch already shows.
+            if let new = update.updatedAt, let current = resort.updatedAt, new < current { return resort }
             var updated = resort
             updated.quality = update.quality
             updated.snowScore = update.snowScore
@@ -100,11 +105,12 @@ struct WatchSyncPayload: Codable, Equatable, Sendable {
         [Self.contextKey: try Self.encoder.encode(self)]
     }
 
-    init(favoriteIds: [String], resorts: [WatchResortSnapshot], units: WatchUnits, sentAt: Date) {
+    init(favoriteIds: [String], resorts: [WatchResortSnapshot], units: WatchUnits, sentAt: Date, apiBaseURL: String? = nil) {
         self.favoriteIds = favoriteIds
         self.resorts = resorts
         self.units = units
         self.sentAt = sentAt
+        self.apiBaseURL = apiBaseURL
     }
 
     init?(applicationContext: [String: Any]) {
@@ -180,6 +186,7 @@ enum WatchSnowQuality: String, CaseIterable, Sendable {
     case poor
     case bad
     case horrible
+    case outOfSeason = "out_of_season"
     case unknown
 
     init(fromString value: String) {
@@ -204,6 +211,7 @@ enum WatchSnowQuality: String, CaseIterable, Sendable {
         case .poor: return "Poor"
         case .bad: return "Bad"
         case .horrible: return "Not Skiable"
+        case .outOfSeason: return "Out of Season"
         case .unknown: return "Unknown"
         }
     }
@@ -220,6 +228,7 @@ enum WatchSnowQuality: String, CaseIterable, Sendable {
         case .poor: return "cloud.sleet"
         case .bad: return "exclamationmark.triangle"
         case .horrible: return "xmark.octagon.fill"
+        case .outOfSeason: return "calendar.badge.exclamationmark"
         case .unknown: return "questionmark.circle"
         }
     }

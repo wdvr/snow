@@ -125,6 +125,23 @@ final class WatchSyncTests: XCTestCase {
         XCTAssertEqual(payload.merging(fresh: fresh, at: Date(timeIntervalSince1970: 9_999)).resorts[0].updatedAt, measured)
     }
 
+    func testMergingIgnoresOlderBatchReadings() {
+        let newer = Date(timeIntervalSince1970: 2_000)
+        let payload = WatchSyncPayload(favoriteIds: ["a"], resorts: [snapshot("a", quality: "great", fresh: 20, updatedAt: newer)], units: WatchUnits(), sentAt: newer)
+        let stale = ["a": WatchConditionsUpdate(quality: "poor", freshSnowCm: 0, updatedAt: Date(timeIntervalSince1970: 1_000))]
+
+        XCTAssertEqual(payload.merging(fresh: stale, at: Date(timeIntervalSince1970: 3_000)), payload)
+    }
+
+    func testApiBaseURLRoundTripsAndCountsAsContent() throws {
+        let staging = WatchSyncPayload(favoriteIds: [], resorts: [], units: WatchUnits(), sentAt: Date(timeIntervalSince1970: 1), apiBaseURL: "https://staging.api.powderchaserapp.com")
+        XCTAssertEqual(WatchSyncPayload(applicationContext: try staging.applicationContext())?.apiBaseURL, staging.apiBaseURL)
+
+        var production = staging
+        production.apiBaseURL = nil
+        XCTAssertFalse(staging.hasSameContent(as: production))
+    }
+
     func testPhonePayloadKeepsNewerWatchFetchedConditions() {
         let older = Date(timeIntervalSince1970: 1_000)
         let newer = Date(timeIntervalSince1970: 2_000)
@@ -174,6 +191,8 @@ final class WatchSyncTests: XCTestCase {
         XCTAssertEqual(WatchSnowQuality(fromString: "fair"), .decent)
         XCTAssertEqual(WatchSnowQuality(fromString: "slushy"), .mediocre)
         XCTAssertEqual(WatchSnowQuality(fromString: "something_new"), .unknown)
+        XCTAssertEqual(WatchSnowQuality(fromString: "out_of_season"), .outOfSeason)
+        XCTAssertLessThan(WatchSnowQuality.outOfSeason.rank, WatchSnowQuality.unknown.rank)
         XCTAssertLessThan(WatchSnowQuality.powderDay.rank, WatchSnowQuality.horrible.rank)
     }
 
@@ -217,6 +236,7 @@ final class WatchSyncTests: XCTestCase {
                           "last_updated": "2026-01-02T03:04:05"},
             "no-depth": {"overall_quality": "decent", "snow_depth_cm": null},
             "broken": {"error": "boom"},
+            "closed": {"overall_quality": "out_of_season"},
             "no-data": {"overall_quality": "unknown"}
           },
           "last_updated": "2026-01-02T03:04:05+00:00",
@@ -225,7 +245,8 @@ final class WatchSyncTests: XCTestCase {
         """
         let updates = try WatchConditionsAPI.decode(Data(json.utf8))
 
-        XCTAssertEqual(Set(updates.keys), ["big-white", "no-depth"])
+        XCTAssertEqual(Set(updates.keys), ["big-white", "no-depth", "closed"])
+        XCTAssertEqual(updates["closed"]?.quality, "out_of_season", "Out-of-season replaces last season's conditions")
         XCTAssertEqual(updates["big-white"], WatchConditionsUpdate(
             quality: "great", snowScore: 78, temperatureC: -7.5, freshSnowCm: 15,
             snowDepthCm: 180, predictedSnow48hCm: 8, updatedAt: Date(timeIntervalSince1970: 1_767_323_045)
