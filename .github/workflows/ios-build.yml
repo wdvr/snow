@@ -246,6 +246,13 @@ jobs:
         codesign --force --sign - \
           --entitlements ios/PowderChaserWidget/PowderChaserWidget.entitlements \
           "$APP/PlugIns/PowderChaserWidgetExtension.appex"
+        WATCH_APP="$APP/Watch/Powder Chaser.app"
+        codesign --force --sign - \
+          --entitlements ios/PowderChaserWatchWidgets/PowderChaserWatchWidgets.entitlements \
+          "$WATCH_APP/PlugIns/PowderChaserWatchWidgets.appex"
+        codesign --force --sign - \
+          --entitlements ios/PowderChaserWatch/PowderChaserWatch.entitlements \
+          "$WATCH_APP"
         codesign --force --sign - \
           --entitlements ios/PowderChaser/PowderChaser.entitlements \
           "$APP"

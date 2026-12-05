@@ -30,7 +30,7 @@ The app is live with a strong foundation:
 - Shareable conditions cards, elevation profile visualization
 - ~~Live Activities and Dynamic Island~~ (removed — data doesn't change fast enough)
 
-Open issues: Trip Planning (#23), Apple Watch (#25). Webcam integration (#24) done via skiresort.info pages.
+Open issues: Trip Planning (#23). Apple Watch (#25) done: favorites list, complications, offline cache. Webcam integration (#24) done via skiresort.info pages.
 
 ---
 
@@ -330,6 +330,8 @@ These features build on the foundation and move the app toward being a daily-use
 These are ambitious features that would make Powder Chaser best-in-class. They require significant development effort or external partnerships.
 
 ### 3.1 Apple Watch App (Issue #25)
+
+**Status**: Done (favorites list and detail, complications, Watch Connectivity sync, offline cache). On-wrist powder alerts not done yet.
 
 **Description**: Companion watchOS app showing conditions at-a-glance for favorited resorts. Complications for watch faces. On-wrist powder alerts.
 

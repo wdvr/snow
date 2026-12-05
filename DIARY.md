@@ -5,6 +5,19 @@ Status: done | pending | n/a (not applicable) | backlog
 
 ---
 
+## Dec 5, 2026
+
+### Feature: Apple Watch app (#25)
+New watchOS 11 app, embedded in the iPhone app (`PowderChaserWatch`, single-target), plus a complications extension (`PowderChaserWatchWidgets`).
+- **List and detail:** favorite resorts ranked best quality first, then fresh snow. Each row shows quality, fresh snow and temperature; detail adds score, 48h forecast and depth. Units follow the iPhone settings.
+- **Sync:** the iPhone sends favorites, names, units and the summaries it already has through `WCSession.updateApplicationContext` (only when something changed). The watch also asks the phone for it on launch when it is reachable.
+- **Refresh and offline:** the watch refreshes conditions itself with one `GET /api/v1/snow-quality/batch` call (max 200 ids) and keeps the last data in the app group. Resorts the refresh does not return keep their cached values; data older than 6h is marked.
+- **Complications:** "Best Favorite" (circular, rectangular, inline, corner) shows the best-ranked favorite and refreshes every 30 minutes.
+- **Two-source rule:** the watch shows the backend's verdict as-is. It never turns a 0 depth into "no snow", and a missing value shows as "--", not 0.
+| iOS | Android | Web | API |
+|-----|---------|-----|-----|
+| done (watchOS) | n/a | n/a | n/a |
+
 ## Nov 26, 2026
 
 ### Fix: Snowfall window off-by-one, forecast snow counted as fallen, OnTheSnow 0" dropped

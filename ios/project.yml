@@ -7,6 +7,7 @@ options:
   bundleIdPrefix: com.wouterdevriendt
   deploymentTarget:
     iOS: "17.0"
+    watchOS: "11.0"
   xcodeVersion: "15.0"
   generateEmptyDirectories: true
   groupSortPosition: top
@@ -52,6 +53,7 @@ targets:
     sources:
       - path: PowderChaser/PowderChaser/Sources
       - path: PowderChaser/PowderChaser/Resources
+      - path: Shared/WatchSync
     settings:
       base:
         INFOPLIST_FILE: PowderChaser/Info.plist
@@ -96,6 +98,7 @@ targets:
       - package: Sentry
         product: Sentry
       - target: PowderChaserWidgetExtension
+      - target: PowderChaserWatch
     postBuildScripts:
       - script: |
           "${BUILD_DIR%/Build/*}/SourcePackages/checkouts/firebase-ios-sdk/Crashlytics/run" || true
@@ -162,6 +165,78 @@ targets:
       properties:
         CFBundleName: Powder Chaser Widget
         CFBundleDisplayName: Powder Chaser Widget
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+
+  # Apple Watch app (issue #25): single-target watchOS app embedded in the
+  # iPhone app. Favorites, names and units come from the phone over Watch
+  # Connectivity; conditions refresh from the API and are cached for offline use.
+  PowderChaserWatch:
+    type: application
+    platform: watchOS
+    sources:
+      - path: PowderChaserWatch
+      - path: Shared/WatchSync
+    settings:
+      base:
+        INFOPLIST_FILE: PowderChaserWatch/Info.plist
+        PRODUCT_NAME: Powder Chaser
+        PRODUCT_MODULE_NAME: PowderChaserWatch
+        PRODUCT_BUNDLE_IDENTIFIER: com.wouterdevriendt.snowtracker.watchkitapp
+        MARKETING_VERSION: "2.2.1"
+        CURRENT_PROJECT_VERSION: "1"
+        DEVELOPMENT_TEAM: N324UX8D9M
+        CODE_SIGN_IDENTITY: "Apple Development"
+        CODE_SIGN_STYLE: Automatic
+        TARGETED_DEVICE_FAMILY: "4"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    entitlements:
+      path: PowderChaserWatch/PowderChaserWatch.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.wouterdevriendt.snowtracker
+    dependencies:
+      - target: PowderChaserWatchWidgets
+    info:
+      path: PowderChaserWatch/Info.plist
+      properties:
+        CFBundleName: Powder Chaser
+        CFBundleDisplayName: Powder Chaser
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        WKApplication: true
+        WKCompanionAppBundleIdentifier: com.wouterdevriendt.snowtracker
+        ITSAppUsesNonExemptEncryption: false
+
+  PowderChaserWatchWidgets:
+    type: app-extension
+    platform: watchOS
+    sources:
+      - path: PowderChaserWatchWidgets
+      - path: Shared/WatchSync
+      - path: PowderChaserWatch/Views/QualityStyle.swift
+    settings:
+      base:
+        INFOPLIST_FILE: PowderChaserWatchWidgets/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.wouterdevriendt.snowtracker.watchkitapp.widgets
+        MARKETING_VERSION: "2.2.1"
+        CURRENT_PROJECT_VERSION: "1"
+        DEVELOPMENT_TEAM: N324UX8D9M
+        CODE_SIGN_IDENTITY: "Apple Development"
+        CODE_SIGN_STYLE: Automatic
+        TARGETED_DEVICE_FAMILY: "4"
+    entitlements:
+      path: PowderChaserWatchWidgets/PowderChaserWatchWidgets.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.wouterdevriendt.snowtracker
+    info:
+      path: PowderChaserWatchWidgets/Info.plist
+      properties:
+        CFBundleName: Powder Chaser Complications
+        CFBundleDisplayName: Powder Chaser
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         NSExtension:
