@@ -40,8 +40,9 @@ struct ComplicationProvider: TimelineProvider {
         Task {
             var payload = store.load()
             if let current = payload, !current.favoriteIds.isEmpty,
-               let fresh = try? await api.fetchConditions(for: current.favoriteIds) {
-                let merged = current.merging(fresh: fresh, at: Date())
+               let fresh = try? await api.fetchConditions(for: current.favoriteIds, apiBaseURL: current.apiBaseURL) {
+                // Re-read: the watch app may have saved new favorites during the fetch.
+                let merged = (store.load() ?? current).merging(fresh: fresh, at: Date())
                 store.save(merged)
                 payload = merged
             }
