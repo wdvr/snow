@@ -133,6 +133,24 @@ final class WatchSyncTests: XCTestCase {
         XCTAssertEqual(payload.merging(fresh: stale, at: Date(timeIntervalSince1970: 3_000)), payload)
     }
 
+    func testReopeningReadingReplacesOutOfSeasonMarker() {
+        let fetchedAt = Date(timeIntervalSince1970: 3_000)
+        let closed = WatchSyncPayload(favoriteIds: ["a"], resorts: [snapshot("a", quality: "great", fresh: 0, updatedAt: nil)], units: WatchUnits(), sentAt: fetchedAt)
+            .merging(fresh: ["a": WatchConditionsUpdate(quality: "out_of_season")], at: fetchedAt)
+        XCTAssertEqual(closed.resorts[0].snowQuality, .outOfSeason)
+
+        let reopened = closed.merging(fresh: ["a": WatchConditionsUpdate(quality: "good", freshSnowCm: 12, updatedAt: Date(timeIntervalSince1970: 2_000))], at: Date(timeIntervalSince1970: 4_000))
+        XCTAssertEqual(reopened.resorts[0].snowQuality, .good)
+        XCTAssertEqual(reopened.resorts[0].freshSnowCm, 12)
+    }
+
+    func testEnvironmentSwitchDropsReadingsFromPreviousBackend() {
+        let production = WatchSyncPayload(favoriteIds: ["a"], resorts: [snapshot("a", quality: "great", fresh: 30, updatedAt: Date(timeIntervalSince1970: 2_000))], units: WatchUnits(), sentAt: Date(timeIntervalSince1970: 2_000))
+        let staging = WatchSyncPayload(favoriteIds: ["a"], resorts: [snapshot("a", quality: "poor", fresh: 1, updatedAt: Date(timeIntervalSince1970: 1_000))], units: WatchUnits(), sentAt: Date(timeIntervalSince1970: 2_100), apiBaseURL: "https://staging.api.powderchaserapp.com")
+
+        XCTAssertEqual(staging.keepingNewerConditions(from: production).resorts, staging.resorts)
+    }
+
     func testApiBaseURLRoundTripsAndCountsAsContent() throws {
         let staging = WatchSyncPayload(favoriteIds: [], resorts: [], units: WatchUnits(), sentAt: Date(timeIntervalSince1970: 1), apiBaseURL: "https://staging.api.powderchaserapp.com")
         XCTAssertEqual(WatchSyncPayload(applicationContext: try staging.applicationContext())?.apiBaseURL, staging.apiBaseURL)

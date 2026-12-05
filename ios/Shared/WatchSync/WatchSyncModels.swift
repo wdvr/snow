@@ -67,8 +67,10 @@ struct WatchSyncPayload: Codable, Equatable, Sendable {
         var copy = self
         copy.resorts = resorts.map { resort in
             guard let update = fresh[resort.resortId] else { return resort }
-            // A cached batch can be older than what the watch already shows.
-            if let new = update.updatedAt, let current = resort.updatedAt, new < current { return resort }
+            // A cached batch can be older than what the watch already shows. Out-of-season
+            // markers carry no measurement time (stamped at fetch), so they never block a reopening.
+            if let new = update.updatedAt, let current = resort.updatedAt, new < current,
+               resort.snowQuality != .outOfSeason { return resort }
             var updated = resort
             updated.quality = update.quality
             updated.snowScore = update.snowScore
@@ -85,7 +87,8 @@ struct WatchSyncPayload: Codable, Equatable, Sendable {
     /// A payload from the phone, keeping any condition values the watch fetched
     /// itself that are newer than what the phone sent.
     func keepingNewerConditions(from previous: WatchSyncPayload?) -> WatchSyncPayload {
-        guard let previous else { return self }
+        // Readings from another backend (e.g. production before a switch to staging) don't carry over.
+        guard let previous, previous.apiBaseURL == apiBaseURL else { return self }
         let cached = Dictionary(previous.resorts.map { ($0.resortId, $0) }, uniquingKeysWith: { first, _ in first })
         var copy = self
         copy.resorts = resorts.map { incoming in
