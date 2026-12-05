@@ -9,20 +9,22 @@
 /* Begin PBXBuildFile section */
 		01547942C09A801D623291E4 /* PowderChaserApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB5A6775EF00F74AB97F8BD7 /* PowderChaserApp.swift */; };
 		0171DE1E8AA53007FD349CE2 /* NotificationHistoryModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BB8E161FE1E82BC94FDEEA1 /* NotificationHistoryModels.swift */; };
+		02659176961C408D4F51DE01 /* WatchStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B31C8BF7D96E96A2AB6875A2 /* WatchStore.swift */; };
 		0429CAF8C7E02BD487FA82CB /* ChatStreamService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 616D12D83765C0D1707C0181 /* ChatStreamService.swift */; };
 		060F4509B588E0364A364E7F /* WeatherOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A70FAA735B9450162FC908A /* WeatherOverlayView.swift */; };
 		067A213BFFA86220BECA6A3F /* MarkdownTextView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DC5FE774DC7B45C79E00C1A /* MarkdownTextView.swift */; };
 		0CA7FE20399E56E6BC1250D0 /* NavigationCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04D82DD124E717B8AECCF17B /* NavigationCoordinator.swift */; };
 		106688640CF680032FB66C92 /* Managers.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCF3C7BC5068669C74C58714 /* Managers.swift */; };
+		123F4DE73FFC8CEC2537D939 /* CrashTracking.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDC5D63ABF66D99339A43F0B /* CrashTracking.swift */; };
 		1285E9E7A2BE2CFCE9AE1A7C /* AppUpdateService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B393D99E4A6D6E56602F08B0 /* AppUpdateService.swift */; };
 		13E645F1826BD192ADED6D6F /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = A7FD8D74BE41579461000880 /* FirebaseAnalytics */; };
-		5A17C0DE2026112800000003 /* Sentry in Frameworks */ = {isa = PBXBuildFile; productRef = 5A17C0DE2026112800000002 /* Sentry */; };
-		5A17C0DE2026112800000005 /* CrashTracking.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A17C0DE2026112800000004 /* CrashTracking.swift */; };
 		148DDFFAF3CC56EC13D28FD8 /* AuthenticationViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2E77E53AA5CC8FDF76ED994 /* AuthenticationViews.swift */; };
 		1A726A5B579A148F06BCE6E0 /* TimelineData.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBAABA8ABDCBB2318602CB0B /* TimelineData.swift */; };
 		1AE8D4E30C00D5F5C1641AAE /* APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16D4E0FECC8D37C8B0052266 /* APIClient.swift */; };
+		1EAD080B25E6F3DA90203608 /* Sentry in Frameworks */ = {isa = PBXBuildFile; productRef = 7964D817DC9224A12159A886 /* Sentry */; };
 		21687B27DE454C7DAEC8AFB3 /* WeatherCondition.swift in Sources */ = {isa = PBXBuildFile; fileRef = 441B10525A0E44721E6BD048 /* WeatherCondition.swift */; };
 		2279BBB9DF80BFB3425E137E /* ChatModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7ABC7453FA0CEEB7E84B6CE /* ChatModels.swift */; };
+		25F5C401CD04D89930E192EB /* PowderChaserWatchWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = B6A5D24FCE736B2E96C28C4D /* PowderChaserWatchWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		293D5049BD459E35C272EBA4 /* SnowHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10701860422286073321D855 /* SnowHistoryView.swift */; };
 		299A31EBAD67C623D54B4D24 /* Resort.swift in Sources */ = {isa = PBXBuildFile; fileRef = 590F19E3D19CEF6B71EA73B9 /* Resort.swift */; };
 		2A132DD8C56DC0BA97AFDD08 /* AuthenticationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA2B7168D95A5F073D1B0F22 /* AuthenticationService.swift */; };
@@ -33,30 +35,42 @@
 		2EB66C75531DF71C6F98EA50 /* AppIconPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F42C72717DA69A8551F89D5B /* AppIconPickerView.swift */; };
 		300C01411D5B5EFDA331065B /* CardStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00FBDD5347D02E3E2E7544B /* CardStyle.swift */; };
 		306A7E200678BBE72867F7A2 /* PowderChaserWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AEEFFFCC79F66496D7FA9E6 /* PowderChaserWidgetBundle.swift */; };
+		34B08941A99B28AC29F1E529 /* WatchSyncTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99D91E051C85330B9C9A3489 /* WatchSyncTests.swift */; };
 		358B9D382F34EF3863C7F7B7 /* AnalyticsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93D5866088AC9A4F48053795 /* AnalyticsService.swift */; };
+		399664A945AEBA9C2272F1D0 /* QualityStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC0EF56036259E3C800CFD8A /* QualityStyle.swift */; };
+		3CC7A3BB8EB22D5787834321 /* WeekendRanking.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8881BE693B86872F34E253F9 /* WeekendRanking.swift */; };
 		3FDB4A4E8AF8B9B345DCC961 /* ConditionReportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD96DFCF09E8C212A88D0F7E /* ConditionReportView.swift */; };
+		40F3C06F267915CE267F89A6 /* WatchSyncModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FB2CD959251B7701267F0DC /* WatchSyncModels.swift */; };
 		41F82227646B14A0F650F4B0 /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = E9F92F9509F450E648AB8E26 /* Alamofire */; };
 		46CA9DA10BF11578C7B4F5CF /* PowderChaserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FD943B239B2775319DE6486 /* PowderChaserTests.swift */; };
 		485682662E1F48B8DC20FD18 /* LocationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41F80419CDC388E5DCD4C45A /* LocationManager.swift */; };
+		4984A4DBBDD36697C81E9D03 /* QualityStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC0EF56036259E3C800CFD8A /* QualityStyle.swift */; };
+		4E731F5BCF36FE9A7B6C2F31 /* WatchSyncModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FB2CD959251B7701267F0DC /* WatchSyncModels.swift */; };
 		502ABA75A67C0E54D38AE4EB /* Get in Frameworks */ = {isa = PBXBuildFile; productRef = 2E65C9AFAF97912CECF2495C /* Get */; };
 		543F2633EED51FED49E4564C /* NetworkMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35F0F2B15293AD3AF98F531D /* NetworkMonitor.swift */; };
 		57679F7399DC5AEB8BF88F36 /* SnowHistoryViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5D3176F78365825024B48A3 /* SnowHistoryViewModel.swift */; };
 		5956F8E9D9EE0A9F5E71E291 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10CFEA3571858A33CEED82DC /* SettingsView.swift */; };
 		5A8F370BF53B46986572F246 /* Region.swift in Sources */ = {isa = PBXBuildFile; fileRef = 798960813C9FA22D37C18A32 /* Region.swift */; };
+		5BEFAF9F3E9BF115E8264234 /* ResortListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54A0C8A1C2D0C127A2EF826B /* ResortListView.swift */; };
 		5D609322384173CBB72BF608 /* AppStoreScreenshotTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A11F4A2F42274417230F96C /* AppStoreScreenshotTests.swift */; };
 		5DBF65619016BEC747995F3D /* TripPlanningViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3436CC2D58F5241F4F48C01F /* TripPlanningViews.swift */; };
 		60C75032B3A02DE39E5FACA3 /* InAppNotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C83DCE92E169EC17EF7C067 /* InAppNotificationManager.swift */; };
 		62F490B6732ED46DBCADD259 /* NotificationSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 973F58394A50D6EAE8CE2441 /* NotificationSettingsView.swift */; };
 		636042121083834D51687374 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 64134324B4560CD7389918E4 /* Localizable.strings */; };
+		68088F9404007BA00A4EC942 /* WatchConditionsAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F8503FD36A5E608C8C621BC /* WatchConditionsAPI.swift */; };
+		682D786BAB89B0490354EC2A /* RideReportCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = C45469E1C2B48A096B19EBF2 /* RideReportCard.swift */; };
+		6A77307416E6D3A768E4DC13 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8C699216E9F5085FBDD3A904 /* Assets.xcassets */; };
 		6B87199154554C8C17C20B33 /* VerificationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6615B32842326F509079C19D /* VerificationTests.swift */; };
 		6C37E94B4D251CDFE01CAA7A /* NotificationHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E59A14D63261D3F4B394636 /* NotificationHistoryView.swift */; };
+		722F0B0A43E25F21C8F957AA /* ResortDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 138F41CAE3961A43B2911844 /* ResortDetailView.swift */; };
 		746A932ABF93FDCD305CA3C6 /* SnowHistoryModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 288892794C30488D590E9E1C /* SnowHistoryModels.swift */; };
-		5BEA541E72784C7F88DB76C3 /* RideReportModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51B7C177FDA64BE9BA9007F7 /* RideReportModels.swift */; };
 		76086D2D7C2C7608CA4AFA65 /* ComparisonViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 461F1E19D2D47E735DBAC34C /* ComparisonViewModel.swift */; };
 		76204A807DB09D5EE74DA021 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 154079A6BFE0EC183D69CFED /* Assets.xcassets */; };
 		763960A5011E1C0D5F6BB992 /* RegionFilterSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2587BDF71C2A1EDC54337B7E /* RegionFilterSettingsView.swift */; };
 		772073CA3D3111CD41851FC0 /* ResortComparisonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7E1C6B1ED2A87772BB4C9E7 /* ResortComparisonView.swift */; };
+		7A04D1B870A68C07935347CB /* WatchSyncModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FB2CD959251B7701267F0DC /* WatchSyncModels.swift */; };
 		7CA7DDFD44475E2D9CE110FA /* PowderChaserWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 8CF0498465EE9A4E006503EA /* PowderChaserWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		80BDC9314ED0600CDB931994 /* WatchComplications.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4156605BEDA8799DAD6A9883 /* WatchComplications.swift */; };
 		85828B584678F0DDA59FC20F /* SuggestEditView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A8C82CC9E610328F80AE38E /* SuggestEditView.swift */; };
 		86E6991085BAAB6A57C7F7FF /* GoogleSignInSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 82CAA6B1B3956F4B597A305C /* GoogleSignInSwift */; };
 		87956525477ABBA7AFE17032 /* ResortMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C800F2EBC8EAAD35E146FD68 /* ResortMapView.swift */; };
@@ -66,12 +80,16 @@
 		96EE20244B0057B85E129570 /* ChatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE49DC94CB874A9B24AEBBA7 /* ChatView.swift */; };
 		99C061061086E77AA8C18F91 /* ConditionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 698281A6736A753715EA5C9C /* ConditionsView.swift */; };
 		9F7A9EC98AF452D9EA4F1932 /* FavoriteResortsWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9510679C0B1D330FD796C1A4 /* FavoriteResortsWidget.swift */; };
+		9FADCE23D161B723A6121DFB /* PowderChaserWatchWidgetsBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B8D3402340940D569764505 /* PowderChaserWatchWidgetsBundle.swift */; };
 		A1C42B876DDBE4BA54A3364D /* ClusteredMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 887A38A0932830A6853E4820 /* ClusteredMapView.swift */; };
 		A3FA7AF1D19C7F6471FAB16B /* ResortDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3DEE5D7D231F8D507BCC844 /* ResortDetailView.swift */; };
-		62BD1CFBBE674DE5B57057D7 /* RideReportCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7618293749FA4EA1B3D98E38 /* RideReportCard.swift */; };
+		A5011CDAEEF2B697C661313B /* WatchConditionsAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F8503FD36A5E608C8C621BC /* WatchConditionsAPI.swift */; };
+		A806D81443703F298F9CA700 /* WatchSyncService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B3912ED0DF7D71C5E0A5C77 /* WatchSyncService.swift */; };
+		AB39AB3F3A9D4FB831473C9D /* BestWeekendView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58A79E1E793421E82F5040CB /* BestWeekendView.swift */; };
 		AC1E87E5B6E13BC84D859085 /* TrailMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F6B5ED084E68A409D2EE926 /* TrailMapView.swift */; };
 		AD5B7FDE74297C2CBBBD999E /* ConditionReportViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94B077BA7D560D2B7EB375FC /* ConditionReportViewModel.swift */; };
 		ADA9A5D3FF7B65ABEA4E7E55 /* TimelineView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79A5AAE382EE96C48575438E /* TimelineView.swift */; };
+		AECAAD00FF3CEB080AB4CB43 /* PowderChaserWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9832CA9576E09536BD11AE97 /* PowderChaserWatchApp.swift */; };
 		B10D083CC4F609518293DA76 /* OfflineBanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A5203E5EA14848405C1C1E7 /* OfflineBanner.swift */; };
 		B1F2EDE2271F739BC1764858 /* WidgetDataService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7AED21FF3478839FD5352DBA /* WidgetDataService.swift */; };
 		B336165FD943AD20A8D43822 /* FavoritesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00ADD83C29B65FC4CAB86514 /* FavoritesView.swift */; };
@@ -85,7 +103,9 @@
 		CDF2F91302D086446CE938F3 /* SnapshotHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E2CCAF7FC572CDCC53F205B /* SnapshotHelper.swift */; };
 		D307ECC8439888F197C9FA3E /* GoogleService-Info.plist.template in Resources */ = {isa = PBXBuildFile; fileRef = 8C30F5823EF1CC1D9E752DD7 /* GoogleService-Info.plist.template */; };
 		D59F4772295E872EF2BA8137 /* SmokeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F23E7FA8569F6BA66707698 /* SmokeTests.swift */; };
+		DAD81589286C9FCAD99B31B0 /* WatchConditionsAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F8503FD36A5E608C8C621BC /* WatchConditionsAPI.swift */; };
 		DFA1F30CA28F16F7B1B1B16E /* ElevationProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80E43C4889F03902A0B60BBD /* ElevationProfileView.swift */; };
+		DFCB8F4F9E499350DFE7540E /* WeekendRankingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DB1F936D42F7BD89C2E923D /* WeekendRankingTests.swift */; };
 		E08E521200A609AB5A506AF6 /* RecommendationsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E2965605FC3B12EB522BCF2 /* RecommendationsView.swift */; };
 		E225A2BC1CF0CD9D108AFCDB /* ConditionReportModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86FE63CA3C14E74D6220DB4B /* ConditionReportModels.swift */; };
 		E506BEAF106DDC91156687A4 /* Nuke in Frameworks */ = {isa = PBXBuildFile; productRef = AE7B59CE78565ECAEFF95FE2 /* Nuke */; };
@@ -95,6 +115,8 @@
 		EEE1D274C3A5861E38AE904F /* FirebaseCrashlytics in Frameworks */ = {isa = PBXBuildFile; productRef = 2AEA7302E0A88A05D2D79270 /* FirebaseCrashlytics */; };
 		EF8E662D0A756D0D5F790BA8 /* UITestHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 284CE220A6D7ACFDF8385C87 /* UITestHelpers.swift */; };
 		F05018CB0F512E8E6ACAED3F /* PowderChaserUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6D85F555E27CA12F5FB238D /* PowderChaserUITests.swift */; };
+		F5C5E1DBBA37D5C4484BA446 /* PowderChaserWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = F99C64BF7508ADF3D73C775B /* PowderChaserWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		F82BE6860536822E9F961EEF /* RideReportModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98263C5FCD7AD60C3D4AE194 /* RideReportModels.swift */; };
 		F9DECAB7DAA93D1469DC1E8B /* APIIntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1780458EDF35A83180164D6 /* APIIntegrationTests.swift */; };
 		FB55F58D9E56A8CF94C2E8F0 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D33E21DA6CEDD2A8E096C76 /* OnboardingView.swift */; };
 		FC6A9DEEBF9C42FD39B9F83F /* AccessibilityIdentifiers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 977FFA5A004BF5CDDA448C6F /* AccessibilityIdentifiers.swift */; };
@@ -111,6 +133,20 @@
 			proxyType = 1;
 			remoteGlobalIDString = 75584DA6AB52738ECF6D857C;
 			remoteInfo = PowderChaser;
+		};
+		8703F5E3C688308AFE3285B6 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1767938A7D02D867BE07A048 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 69F97BFFBC191A61AF3BDF0A;
+			remoteInfo = PowderChaserWatchWidgets;
+		};
+		873FE970F1E4962FF0E2A315 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1767938A7D02D867BE07A048 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AA30BCE3CBFC4D23FF2363B6;
+			remoteInfo = PowderChaserWatch;
 		};
 		E799AC84B43CDF65C9BC2D57 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -140,6 +176,28 @@
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		684FA7278B306B5A653A9C77 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				25F5C401CD04D89930E192EB /* PowderChaserWatchWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6A8ED71C228552E5645DF1BE /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				F5C5E1DBBA37D5C4484BA446 /* PowderChaserWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
@@ -154,6 +212,7 @@
 		10701860422286073321D855 /* SnowHistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SnowHistoryView.swift; sourceTree = "<group>"; };
 		10CFEA3571858A33CEED82DC /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		1244F914F81649B40BD96C00 /* PowderChaser.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = PowderChaser.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		138F41CAE3961A43B2911844 /* ResortDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResortDetailView.swift; sourceTree = "<group>"; };
 		154079A6BFE0EC183D69CFED /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		16D4E0FECC8D37C8B0052266 /* APIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIClient.swift; sourceTree = "<group>"; };
 		17357955F96BFF0C60E36061 /* sv */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = sv; path = sv.lproj/Localizable.strings; sourceTree = "<group>"; };
@@ -168,16 +227,19 @@
 		26FC029375EC04AB25E469B0 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		284CE220A6D7ACFDF8385C87 /* UITestHelpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UITestHelpers.swift; sourceTree = "<group>"; };
 		288892794C30488D590E9E1C /* SnowHistoryModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SnowHistoryModels.swift; sourceTree = "<group>"; };
-		51B7C177FDA64BE9BA9007F7 /* RideReportModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RideReportModels.swift; sourceTree = "<group>"; };
 		2A11F4A2F42274417230F96C /* AppStoreScreenshotTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStoreScreenshotTests.swift; sourceTree = "<group>"; };
 		2A5203E5EA14848405C1C1E7 /* OfflineBanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OfflineBanner.swift; sourceTree = "<group>"; };
+		2CD19579DE478493F9F73B43 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		31592C1CB738044AB11E23FA /* pl */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = pl; path = pl.lproj/Localizable.strings; sourceTree = "<group>"; };
 		32B9E04A14168E93A6D9B358 /* ConditionsCardRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConditionsCardRenderer.swift; sourceTree = "<group>"; };
 		3436CC2D58F5241F4F48C01F /* TripPlanningViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TripPlanningViews.swift; sourceTree = "<group>"; };
+		34F1354D1893F35034FF9E93 /* PowderChaserWatchWidgets.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PowderChaserWatchWidgets.entitlements; sourceTree = "<group>"; };
 		35F0F2B15293AD3AF98F531D /* NetworkMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkMonitor.swift; sourceTree = "<group>"; };
 		38640AAB842C63502F6C58D7 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/Localizable.strings; sourceTree = "<group>"; };
 		3BEAF3EDFE4DAAB7C1AC4CC7 /* FreshSnowChartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FreshSnowChartView.swift; sourceTree = "<group>"; };
 		3EACFEB3EDD3E927FE0C1DB9 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		3FB2CD959251B7701267F0DC /* WatchSyncModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchSyncModels.swift; sourceTree = "<group>"; };
+		4156605BEDA8799DAD6A9883 /* WatchComplications.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchComplications.swift; sourceTree = "<group>"; };
 		41F80419CDC388E5DCD4C45A /* LocationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationManager.swift; sourceTree = "<group>"; };
 		43767647054A8702793BB79F /* NotificationHistoryViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationHistoryViewModel.swift; sourceTree = "<group>"; };
 		441B10525A0E44721E6BD048 /* WeatherCondition.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherCondition.swift; sourceTree = "<group>"; };
@@ -186,72 +248,89 @@
 		4A70FAA735B9450162FC908A /* WeatherOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherOverlayView.swift; sourceTree = "<group>"; };
 		520F185F0CF1DFCF127CE787 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/Localizable.strings; sourceTree = "<group>"; };
 		53391D3241AF563B0F8E4084 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		54A0C8A1C2D0C127A2EF826B /* ResortListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResortListView.swift; sourceTree = "<group>"; };
+		58A79E1E793421E82F5040CB /* BestWeekendView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BestWeekendView.swift; sourceTree = "<group>"; };
 		590F19E3D19CEF6B71EA73B9 /* Resort.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Resort.swift; sourceTree = "<group>"; };
 		59DF330D667842822C4A36A3 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/Localizable.strings; sourceTree = "<group>"; };
+		5B8D3402340940D569764505 /* PowderChaserWatchWidgetsBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PowderChaserWatchWidgetsBundle.swift; sourceTree = "<group>"; };
 		5C83DCE92E169EC17EF7C067 /* InAppNotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InAppNotificationManager.swift; sourceTree = "<group>"; };
+		5D9CE49B7171F057522B3A0D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		5EF43B741D241FF6B16EE8B9 /* nb */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = nb; path = nb.lproj/Localizable.strings; sourceTree = "<group>"; };
 		616D12D83765C0D1707C0181 /* ChatStreamService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatStreamService.swift; sourceTree = "<group>"; };
 		63330F59D1D20E7FC69F108F /* PisteOverlayService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PisteOverlayService.swift; sourceTree = "<group>"; };
+		64A6E5FFBF4C68932723656B /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Base.xcconfig; sourceTree = "<group>"; };
 		6615B32842326F509079C19D /* VerificationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VerificationTests.swift; sourceTree = "<group>"; };
 		698281A6736A753715EA5C9C /* ConditionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConditionsView.swift; sourceTree = "<group>"; };
 		6B362C0D3581E3342B91A457 /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = ko.lproj/Localizable.strings; sourceTree = "<group>"; };
 		6F23E7FA8569F6BA66707698 /* SmokeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmokeTests.swift; sourceTree = "<group>"; };
+		6F8503FD36A5E608C8C621BC /* WatchConditionsAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchConditionsAPI.swift; sourceTree = "<group>"; };
 		798960813C9FA22D37C18A32 /* Region.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Region.swift; sourceTree = "<group>"; };
 		79A5AAE382EE96C48575438E /* TimelineView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimelineView.swift; sourceTree = "<group>"; };
 		7AED21FF3478839FD5352DBA /* WidgetDataService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetDataService.swift; sourceTree = "<group>"; };
+		7B3912ED0DF7D71C5E0A5C77 /* WatchSyncService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchSyncService.swift; sourceTree = "<group>"; };
 		7BB8E161FE1E82BC94FDEEA1 /* NotificationHistoryModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationHistoryModels.swift; sourceTree = "<group>"; };
 		7D6702F4BD8F188157445E76 /* FeedbackView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackView.swift; sourceTree = "<group>"; };
 		8083482BCE96D55D39A68A4E /* Configuration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Configuration.swift; sourceTree = "<group>"; };
 		80E43C4889F03902A0B60BBD /* ElevationProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ElevationProfileView.swift; sourceTree = "<group>"; };
 		86FE63CA3C14E74D6220DB4B /* ConditionReportModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConditionReportModels.swift; sourceTree = "<group>"; };
 		887A38A0932830A6853E4820 /* ClusteredMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClusteredMapView.swift; sourceTree = "<group>"; };
+		8881BE693B86872F34E253F9 /* WeekendRanking.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeekendRanking.swift; sourceTree = "<group>"; };
 		8A6B1CF75A9FEC0E3666251E /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/Localizable.strings; sourceTree = "<group>"; };
 		8C30F5823EF1CC1D9E752DD7 /* GoogleService-Info.plist.template */ = {isa = PBXFileReference; path = "GoogleService-Info.plist.template"; sourceTree = "<group>"; };
+		8C699216E9F5085FBDD3A904 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		8CF0498465EE9A4E006503EA /* PowderChaserWidgetExtension.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = PowderChaserWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		8F6B5ED084E68A409D2EE926 /* TrailMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrailMapView.swift; sourceTree = "<group>"; };
 		920315AE23D3D570A6349659 /* CacheService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CacheService.swift; sourceTree = "<group>"; };
 		9227F9E2467867AD92765440 /* DemoDataService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoDataService.swift; sourceTree = "<group>"; };
 		93D5866088AC9A4F48053795 /* AnalyticsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyticsService.swift; sourceTree = "<group>"; };
-		5A17C0DE2026112800000004 /* CrashTracking.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CrashTracking.swift; sourceTree = "<group>"; };
-		5A17C0DE2026112800000006 /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config/Base.xcconfig; sourceTree = "<group>"; };
 		94B077BA7D560D2B7EB375FC /* ConditionReportViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConditionReportViewModel.swift; sourceTree = "<group>"; };
 		9510679C0B1D330FD796C1A4 /* FavoriteResortsWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoriteResortsWidget.swift; sourceTree = "<group>"; };
 		96A41C25F032E5E830817543 /* ForceUpdateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForceUpdateView.swift; sourceTree = "<group>"; };
 		973F58394A50D6EAE8CE2441 /* NotificationSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationSettingsView.swift; sourceTree = "<group>"; };
 		977FFA5A004BF5CDDA448C6F /* AccessibilityIdentifiers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessibilityIdentifiers.swift; sourceTree = "<group>"; };
+		98263C5FCD7AD60C3D4AE194 /* RideReportModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RideReportModels.swift; sourceTree = "<group>"; };
+		9832CA9576E09536BD11AE97 /* PowderChaserWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PowderChaserWatchApp.swift; sourceTree = "<group>"; };
+		99D91E051C85330B9C9A3489 /* WatchSyncTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchSyncTests.swift; sourceTree = "<group>"; };
+		9DB1F936D42F7BD89C2E923D /* WeekendRankingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeekendRankingTests.swift; sourceTree = "<group>"; };
 		9DC5FE774DC7B45C79E00C1A /* MarkdownTextView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarkdownTextView.swift; sourceTree = "<group>"; };
 		A00FBDD5347D02E3E2E7544B /* CardStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardStyle.swift; sourceTree = "<group>"; };
 		A7ABC7453FA0CEEB7E84B6CE /* ChatModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatModels.swift; sourceTree = "<group>"; };
 		AA2B7168D95A5F073D1B0F22 /* AuthenticationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthenticationService.swift; sourceTree = "<group>"; };
 		AE49DC94CB874A9B24AEBBA7 /* ChatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatView.swift; sourceTree = "<group>"; };
+		B31C8BF7D96E96A2AB6875A2 /* WatchStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchStore.swift; sourceTree = "<group>"; };
 		B393D99E4A6D6E56602F08B0 /* AppUpdateService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppUpdateService.swift; sourceTree = "<group>"; };
 		B555284DFEAEDB716645D0B8 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/Localizable.strings; sourceTree = "<group>"; };
+		B6A5D24FCE736B2E96C28C4D /* PowderChaserWatchWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PowderChaserWatchWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		B7ED9AC03AC07DB506A1D0B1 /* cs */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = cs; path = cs.lproj/Localizable.strings; sourceTree = "<group>"; };
 		B84F96583B87888070FD9582 /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "zh-Hant.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		BD96DFCF09E8C212A88D0F7E /* ConditionReportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConditionReportView.swift; sourceTree = "<group>"; };
+		C45469E1C2B48A096B19EBF2 /* RideReportCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RideReportCard.swift; sourceTree = "<group>"; };
 		C800F2EBC8EAAD35E146FD68 /* ResortMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResortMapView.swift; sourceTree = "<group>"; };
 		CB3C4EE0D2FB02D3D99A8BBA /* ResortListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResortListView.swift; sourceTree = "<group>"; };
 		CB5A6775EF00F74AB97F8BD7 /* PowderChaserApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PowderChaserApp.swift; sourceTree = "<group>"; };
 		CDF9306D6BBB9E8C227DFC9B /* AppBackground.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppBackground.swift; sourceTree = "<group>"; };
 		D122D4935DA5E66786BEDA75 /* nl */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = nl; path = nl.lproj/Localizable.strings; sourceTree = "<group>"; };
 		D3DEE5D7D231F8D507BCC844 /* ResortDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResortDetailView.swift; sourceTree = "<group>"; };
-		7618293749FA4EA1B3D98E38 /* RideReportCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RideReportCard.swift; sourceTree = "<group>"; };
 		D5CD6A3EBCF61BE0AD9B7292 /* PowderChaserWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PowderChaserWidget.entitlements; sourceTree = "<group>"; };
 		D6D85F555E27CA12F5FB238D /* PowderChaserUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PowderChaserUITests.swift; sourceTree = "<group>"; };
 		DBAABA8ABDCBB2318602CB0B /* TimelineData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimelineData.swift; sourceTree = "<group>"; };
 		DD664D414CF34A14CA42AD89 /* WidgetModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetModels.swift; sourceTree = "<group>"; };
+		DDC5D63ABF66D99339A43F0B /* CrashTracking.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CrashTracking.swift; sourceTree = "<group>"; };
 		DE911F3EEACD24710E2F4DC1 /* PushNotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PushNotificationService.swift; sourceTree = "<group>"; };
 		E1780458EDF35A83180164D6 /* APIIntegrationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIIntegrationTests.swift; sourceTree = "<group>"; };
 		E2711C5182FC04C4D0FB31C6 /* SplashView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashView.swift; sourceTree = "<group>"; };
 		E295314AFA6ADACA34C3640A /* ChatViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatViewModel.swift; sourceTree = "<group>"; };
 		E7E1C6B1ED2A87772BB4C9E7 /* ResortComparisonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResortComparisonView.swift; sourceTree = "<group>"; };
+		EC0EF56036259E3C800CFD8A /* QualityStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QualityStyle.swift; sourceTree = "<group>"; };
 		EDE9684D010E424DDE368C5A /* it */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = it; path = it.lproj/Localizable.strings; sourceTree = "<group>"; };
 		EE6ABD73F5F32CD39C5F6EDF /* BestResortsWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BestResortsWidget.swift; sourceTree = "<group>"; };
 		EF07804DD9A320965754EC13 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		F21AC59986C20C14DD2C272B /* PowderChaserWatch.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PowderChaserWatch.entitlements; sourceTree = "<group>"; };
 		F2E77E53AA5CC8FDF76ED994 /* AuthenticationViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthenticationViews.swift; sourceTree = "<group>"; };
 		F3EBA5992900B2B1C282A27F /* pt */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = pt; path = pt.lproj/Localizable.strings; sourceTree = "<group>"; };
 		F42C72717DA69A8551F89D5B /* AppIconPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppIconPickerView.swift; sourceTree = "<group>"; };
 		F5D3176F78365825024B48A3 /* SnowHistoryViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SnowHistoryViewModel.swift; sourceTree = "<group>"; };
+		F99C64BF7508ADF3D73C775B /* PowderChaserWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PowderChaserWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		FCF3C7BC5068669C74C58714 /* Managers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Managers.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -268,13 +347,34 @@
 				913EF26FE824CEEB342190D1 /* KeychainSwift in Frameworks */,
 				13E645F1826BD192ADED6D6F /* FirebaseAnalytics in Frameworks */,
 				EEE1D274C3A5861E38AE904F /* FirebaseCrashlytics in Frameworks */,
-				5A17C0DE2026112800000003 /* Sentry in Frameworks */,
+				1EAD080B25E6F3DA90203608 /* Sentry in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		107F795CD7736F1A4DA84141 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				B31C8BF7D96E96A2AB6875A2 /* WatchStore.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		123716AF18D342F972AFDBC0 /* PowderChaserWatch */ = {
+			isa = PBXGroup;
+			children = (
+				107F795CD7736F1A4DA84141 /* Services */,
+				191CD1646CF4070F89280F94 /* Views */,
+				8C699216E9F5085FBDD3A904 /* Assets.xcassets */,
+				2CD19579DE478493F9F73B43 /* Info.plist */,
+				F21AC59986C20C14DD2C272B /* PowderChaserWatch.entitlements */,
+				9832CA9576E09536BD11AE97 /* PowderChaserWatchApp.swift */,
+			);
+			path = PowderChaserWatch;
+			sourceTree = "<group>";
+		};
 		127C09B08656CA1285E97507 /* Models */ = {
 			isa = PBXGroup;
 			children = (
@@ -283,12 +383,23 @@
 				7BB8E161FE1E82BC94FDEEA1 /* NotificationHistoryModels.swift */,
 				798960813C9FA22D37C18A32 /* Region.swift */,
 				590F19E3D19CEF6B71EA73B9 /* Resort.swift */,
+				98263C5FCD7AD60C3D4AE194 /* RideReportModels.swift */,
 				288892794C30488D590E9E1C /* SnowHistoryModels.swift */,
-				51B7C177FDA64BE9BA9007F7 /* RideReportModels.swift */,
 				DBAABA8ABDCBB2318602CB0B /* TimelineData.swift */,
 				441B10525A0E44721E6BD048 /* WeatherCondition.swift */,
+				8881BE693B86872F34E253F9 /* WeekendRanking.swift */,
 			);
 			path = Models;
+			sourceTree = "<group>";
+		};
+		191CD1646CF4070F89280F94 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				EC0EF56036259E3C800CFD8A /* QualityStyle.swift */,
+				138F41CAE3961A43B2911844 /* ResortDetailView.swift */,
+				54A0C8A1C2D0C127A2EF826B /* ResortListView.swift */,
+			);
+			path = Views;
 			sourceTree = "<group>";
 		};
 		1B01330B80FC2CFE3E5FAAA4 /* Products */ = {
@@ -297,6 +408,8 @@
 				1244F914F81649B40BD96C00 /* PowderChaser.app */,
 				4A2E37462D2ABF63CFBCAF46 /* PowderChaserTests.xctest */,
 				26E0BDD556D4635A0AFAC4DB /* PowderChaserUITests.xctest */,
+				F99C64BF7508ADF3D73C775B /* PowderChaserWatch.app */,
+				B6A5D24FCE736B2E96C28C4D /* PowderChaserWatchWidgets.appex */,
 				8CF0498465EE9A4E006503EA /* PowderChaserWidgetExtension.appex */,
 			);
 			name = Products;
@@ -309,6 +422,7 @@
 				CDF9306D6BBB9E8C227DFC9B /* AppBackground.swift */,
 				F42C72717DA69A8551F89D5B /* AppIconPickerView.swift */,
 				F2E77E53AA5CC8FDF76ED994 /* AuthenticationViews.swift */,
+				58A79E1E793421E82F5040CB /* BestWeekendView.swift */,
 				A00FBDD5347D02E3E2E7544B /* CardStyle.swift */,
 				AE49DC94CB874A9B24AEBBA7 /* ChatView.swift */,
 				887A38A0932830A6853E4820 /* ClusteredMapView.swift */,
@@ -328,9 +442,9 @@
 				2587BDF71C2A1EDC54337B7E /* RegionFilterSettingsView.swift */,
 				E7E1C6B1ED2A87772BB4C9E7 /* ResortComparisonView.swift */,
 				D3DEE5D7D231F8D507BCC844 /* ResortDetailView.swift */,
-				7618293749FA4EA1B3D98E38 /* RideReportCard.swift */,
 				CB3C4EE0D2FB02D3D99A8BBA /* ResortListView.swift */,
 				C800F2EBC8EAAD35E146FD68 /* ResortMapView.swift */,
+				C45469E1C2B48A096B19EBF2 /* RideReportCard.swift */,
 				10CFEA3571858A33CEED82DC /* SettingsView.swift */,
 				10701860422286073321D855 /* SnowHistoryView.swift */,
 				E2711C5182FC04C4D0FB31C6 /* SplashView.swift */,
@@ -361,12 +475,15 @@
 		464FB92AEE71A89331DB9D77 = {
 			isa = PBXGroup;
 			children = (
-				5A17C0DE2026112800000006 /* Base.xcconfig */,
+				9BD24D1902E059D98939D0A6 /* Config */,
 				7B91DA111FCDC8FD30603E53 /* PowderChaserTests */,
 				4260AFBBF05177165BB58F17 /* PowderChaserUITests */,
+				123716AF18D342F972AFDBC0 /* PowderChaserWatch */,
+				E66A0384284B8409C22CB9A3 /* PowderChaserWatchWidgets */,
 				AC62C62074AF3BCF3D1C1F0F /* PowderChaserWidget */,
 				7C98BFF5B3F53BD98055D2EE /* Resources */,
 				952D802FF41A07CA8E3B1431 /* Sources */,
+				DC3BDAA4DB0A7B9BC5B3BFC0 /* WatchSync */,
 				1B01330B80FC2CFE3E5FAAA4 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -399,6 +516,8 @@
 				E1780458EDF35A83180164D6 /* APIIntegrationTests.swift */,
 				3EACFEB3EDD3E927FE0C1DB9 /* Info.plist */,
 				0FD943B239B2775319DE6486 /* PowderChaserTests.swift */,
+				99D91E051C85330B9C9A3489 /* WatchSyncTests.swift */,
+				9DB1F936D42F7BD89C2E923D /* WeekendRankingTests.swift */,
 			);
 			name = PowderChaserTests;
 			path = PowderChaser/PowderChaserTests;
@@ -407,10 +526,10 @@
 		7C98BFF5B3F53BD98055D2EE /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				64134324B4560CD7389918E4 /* Localizable.strings */,
 				154079A6BFE0EC183D69CFED /* Assets.xcassets */,
 				26FC029375EC04AB25E469B0 /* GoogleService-Info.plist */,
 				8C30F5823EF1CC1D9E752DD7 /* GoogleService-Info.plist.template */,
-				64134324B4560CD7389918E4 /* Localizable.strings */,
 			);
 			name = Resources;
 			path = PowderChaser/PowderChaser/Resources;
@@ -428,6 +547,14 @@
 			);
 			name = Sources;
 			path = PowderChaser/PowderChaser/Sources;
+			sourceTree = "<group>";
+		};
+		9BD24D1902E059D98939D0A6 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				64A6E5FFBF4C68932723656B /* Base.xcconfig */,
+			);
+			path = Config;
 			sourceTree = "<group>";
 		};
 		AC62C62074AF3BCF3D1C1F0F /* PowderChaserWidget */ = {
@@ -449,13 +576,13 @@
 			isa = PBXGroup;
 			children = (
 				93D5866088AC9A4F48053795 /* AnalyticsService.swift */,
-				5A17C0DE2026112800000004 /* CrashTracking.swift */,
 				16D4E0FECC8D37C8B0052266 /* APIClient.swift */,
 				B393D99E4A6D6E56602F08B0 /* AppUpdateService.swift */,
 				AA2B7168D95A5F073D1B0F22 /* AuthenticationService.swift */,
 				920315AE23D3D570A6349659 /* CacheService.swift */,
 				616D12D83765C0D1707C0181 /* ChatStreamService.swift */,
 				8083482BCE96D55D39A68A4E /* Configuration.swift */,
+				DDC5D63ABF66D99339A43F0B /* CrashTracking.swift */,
 				9227F9E2467867AD92765440 /* DemoDataService.swift */,
 				5C83DCE92E169EC17EF7C067 /* InAppNotificationManager.swift */,
 				41F80419CDC388E5DCD4C45A /* LocationManager.swift */,
@@ -463,8 +590,30 @@
 				35F0F2B15293AD3AF98F531D /* NetworkMonitor.swift */,
 				63330F59D1D20E7FC69F108F /* PisteOverlayService.swift */,
 				DE911F3EEACD24710E2F4DC1 /* PushNotificationService.swift */,
+				7B3912ED0DF7D71C5E0A5C77 /* WatchSyncService.swift */,
 			);
 			path = Services;
+			sourceTree = "<group>";
+		};
+		DC3BDAA4DB0A7B9BC5B3BFC0 /* WatchSync */ = {
+			isa = PBXGroup;
+			children = (
+				6F8503FD36A5E608C8C621BC /* WatchConditionsAPI.swift */,
+				3FB2CD959251B7701267F0DC /* WatchSyncModels.swift */,
+			);
+			name = WatchSync;
+			path = Shared/WatchSync;
+			sourceTree = "<group>";
+		};
+		E66A0384284B8409C22CB9A3 /* PowderChaserWatchWidgets */ = {
+			isa = PBXGroup;
+			children = (
+				5D9CE49B7171F057522B3A0D /* Info.plist */,
+				34F1354D1893F35034FF9E93 /* PowderChaserWatchWidgets.entitlements */,
+				5B8D3402340940D569764505 /* PowderChaserWatchWidgetsBundle.swift */,
+				4156605BEDA8799DAD6A9883 /* WatchComplications.swift */,
+			);
+			path = PowderChaserWatchWidgets;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -506,6 +655,23 @@
 			productReference = 26E0BDD556D4635A0AFAC4DB /* PowderChaserUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
+		69F97BFFBC191A61AF3BDF0A /* PowderChaserWatchWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 379B5944F5ECD85CD99286EB /* Build configuration list for PBXNativeTarget "PowderChaserWatchWidgets" */;
+			buildPhases = (
+				7007D7166265644CA1C3460D /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PowderChaserWatchWidgets;
+			packageProductDependencies = (
+			);
+			productName = PowderChaserWatchWidgets;
+			productReference = B6A5D24FCE736B2E96C28C4D /* PowderChaserWatchWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		6A0F30B01C31210F0294553D /* PowderChaserWidgetExtension */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 472EC052809696039DAFAD04 /* Build configuration list for PBXNativeTarget "PowderChaserWidgetExtension" */;
@@ -531,12 +697,14 @@
 				3731EFBE68E294C5A889C3C0 /* Resources */,
 				5A91516C22F06F4E2E836D18 /* Frameworks */,
 				4F6C8B3D1755DABB8C06BDA5 /* Embed Foundation Extensions */,
+				6A8ED71C228552E5645DF1BE /* Embed Watch Content */,
 				177C7C7D0C6FECDF58C3407A /* Upload Crashlytics dSYMs */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 				56F31351B96D0B29F188AFDF /* PBXTargetDependency */,
+				B111F08A05638A3B5EE18FA9 /* PBXTargetDependency */,
 			);
 			name = PowderChaser;
 			packageProductDependencies = (
@@ -548,10 +716,30 @@
 				7492F8FF050DAFD045264C25 /* KeychainSwift */,
 				A7FD8D74BE41579461000880 /* FirebaseAnalytics */,
 				2AEA7302E0A88A05D2D79270 /* FirebaseCrashlytics */,
-				5A17C0DE2026112800000002 /* Sentry */,
+				7964D817DC9224A12159A886 /* Sentry */,
 			);
 			productName = PowderChaser;
 			productReference = 1244F914F81649B40BD96C00 /* PowderChaser.app */;
+			productType = "com.apple.product-type.application";
+		};
+		AA30BCE3CBFC4D23FF2363B6 /* PowderChaserWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B6E2F77389C1EFC8F774EC9F /* Build configuration list for PBXNativeTarget "PowderChaserWatch" */;
+			buildPhases = (
+				1E0503F2CD49EE92B6A2281A /* Sources */,
+				2A2AFFDC90CDD4D212866541 /* Resources */,
+				684FA7278B306B5A653A9C77 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				756214E71827DCB279BFA86C /* PBXTargetDependency */,
+			);
+			name = PowderChaserWatch;
+			packageProductDependencies = (
+			);
+			productName = PowderChaserWatch;
+			productReference = F99C64BF7508ADF3D73C775B /* PowderChaserWatch.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -572,6 +760,10 @@
 						ProvisioningStyle = Automatic;
 						TestTargetID = 75584DA6AB52738ECF6D857C;
 					};
+					69F97BFFBC191A61AF3BDF0A = {
+						DevelopmentTeam = N324UX8D9M;
+						ProvisioningStyle = Automatic;
+					};
 					6A0F30B01C31210F0294553D = {
 						DevelopmentTeam = N324UX8D9M;
 						ProvisioningStyle = Automatic;
@@ -580,10 +772,13 @@
 						DevelopmentTeam = N324UX8D9M;
 						ProvisioningStyle = Automatic;
 					};
+					AA30BCE3CBFC4D23FF2363B6 = {
+						DevelopmentTeam = N324UX8D9M;
+						ProvisioningStyle = Automatic;
+					};
 				};
 			};
 			buildConfigurationList = 9F0AAF1FE35A4EE935C0D2AD /* Build configuration list for PBXProject "PowderChaser" */;
-			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -615,21 +810,32 @@
 				746BD2EF857351F2251CD820 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */,
 				67D3BDF69D4F1F8DD7B30866 /* XCRemoteSwiftPackageReference "keychain-swift" */,
 				5413B05F94E49F95848F8A34 /* XCRemoteSwiftPackageReference "Nuke" */,
-				5A17C0DE2026112800000001 /* XCRemoteSwiftPackageReference "sentry-cocoa" */,
+				2457536F1C6726F9E125F554 /* XCRemoteSwiftPackageReference "sentry-cocoa" */,
 			);
 			preferredProjectObjectVersion = 77;
+			productRefGroup = 1B01330B80FC2CFE3E5FAAA4 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
 				75584DA6AB52738ECF6D857C /* PowderChaser */,
+				6A0F30B01C31210F0294553D /* PowderChaserWidgetExtension */,
+				AA30BCE3CBFC4D23FF2363B6 /* PowderChaserWatch */,
+				69F97BFFBC191A61AF3BDF0A /* PowderChaserWatchWidgets */,
 				5299D240BE92C89150A6E6D3 /* PowderChaserTests */,
 				5B5051D31F0F36B79A468968 /* PowderChaserUITests */,
-				6A0F30B01C31210F0294553D /* PowderChaserWidgetExtension */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		2A2AFFDC90CDD4D212866541 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6A77307416E6D3A768E4DC13 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		3731EFBE68E294C5A889C3C0 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -671,6 +877,20 @@
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		1E0503F2CD49EE92B6A2281A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AECAAD00FF3CEB080AB4CB43 /* PowderChaserWatchApp.swift in Sources */,
+				4984A4DBBDD36697C81E9D03 /* QualityStyle.swift in Sources */,
+				722F0B0A43E25F21C8F957AA /* ResortDetailView.swift in Sources */,
+				5BEFAF9F3E9BF115E8264234 /* ResortListView.swift in Sources */,
+				68088F9404007BA00A4EC942 /* WatchConditionsAPI.swift in Sources */,
+				02659176961C408D4F51DE01 /* WatchStore.swift in Sources */,
+				40F3C06F267915CE267F89A6 /* WatchSyncModels.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		5E6342B51BDAEDF5CDE33D76 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -681,6 +901,18 @@
 				CDF2F91302D086446CE938F3 /* SnapshotHelper.swift in Sources */,
 				EF8E662D0A756D0D5F790BA8 /* UITestHelpers.swift in Sources */,
 				6B87199154554C8C17C20B33 /* VerificationTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7007D7166265644CA1C3460D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9FADCE23D161B723A6121DFB /* PowderChaserWatchWidgetsBundle.swift in Sources */,
+				399664A945AEBA9C2272F1D0 /* QualityStyle.swift in Sources */,
+				80BDC9314ED0600CDB931994 /* WatchComplications.swift in Sources */,
+				A5011CDAEEF2B697C661313B /* WatchConditionsAPI.swift in Sources */,
+				7A04D1B870A68C07935347CB /* WatchSyncModels.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -704,12 +936,12 @@
 				1AE8D4E30C00D5F5C1641AAE /* APIClient.swift in Sources */,
 				FC6A9DEEBF9C42FD39B9F83F /* AccessibilityIdentifiers.swift in Sources */,
 				358B9D382F34EF3863C7F7B7 /* AnalyticsService.swift in Sources */,
-				5A17C0DE2026112800000005 /* CrashTracking.swift in Sources */,
 				CA7E61289E6DED93199EFAD9 /* AppBackground.swift in Sources */,
 				2EB66C75531DF71C6F98EA50 /* AppIconPickerView.swift in Sources */,
 				1285E9E7A2BE2CFCE9AE1A7C /* AppUpdateService.swift in Sources */,
 				2A132DD8C56DC0BA97AFDD08 /* AuthenticationService.swift in Sources */,
 				148DDFFAF3CC56EC13D28FD8 /* AuthenticationViews.swift in Sources */,
+				AB39AB3F3A9D4FB831473C9D /* BestWeekendView.swift in Sources */,
 				2BCC8383BD79D7BFA32B7C95 /* CacheService.swift in Sources */,
 				300C01411D5B5EFDA331065B /* CardStyle.swift in Sources */,
 				2279BBB9DF80BFB3425E137E /* ChatModels.swift in Sources */,
@@ -724,6 +956,7 @@
 				2AF134AB8E044AF1C9433F41 /* ConditionsCardRenderer.swift in Sources */,
 				99C061061086E77AA8C18F91 /* ConditionsView.swift in Sources */,
 				C4920714629DA0F0FE13878B /* Configuration.swift in Sources */,
+				123F4DE73FFC8CEC2537D939 /* CrashTracking.swift in Sources */,
 				8AAC80173C41364E4443A3F8 /* DemoDataService.swift in Sources */,
 				DFA1F30CA28F16F7B1B1B16E /* ElevationProfileView.swift in Sources */,
 				B336165FD943AD20A8D43822 /* FavoritesView.swift in Sources */,
@@ -752,12 +985,12 @@
 				299A31EBAD67C623D54B4D24 /* Resort.swift in Sources */,
 				772073CA3D3111CD41851FC0 /* ResortComparisonView.swift in Sources */,
 				A3FA7AF1D19C7F6471FAB16B /* ResortDetailView.swift in Sources */,
-				62BD1CFBBE674DE5B57057D7 /* RideReportCard.swift in Sources */,
 				2B966FC41D636C4F6D32822E /* ResortListView.swift in Sources */,
 				87956525477ABBA7AFE17032 /* ResortMapView.swift in Sources */,
+				682D786BAB89B0490354EC2A /* RideReportCard.swift in Sources */,
+				F82BE6860536822E9F961EEF /* RideReportModels.swift in Sources */,
 				5956F8E9D9EE0A9F5E71E291 /* SettingsView.swift in Sources */,
 				746A932ABF93FDCD305CA3C6 /* SnowHistoryModels.swift in Sources */,
-				5BEA541E72784C7F88DB76C3 /* RideReportModels.swift in Sources */,
 				293D5049BD459E35C272EBA4 /* SnowHistoryView.swift in Sources */,
 				57679F7399DC5AEB8BF88F36 /* SnowHistoryViewModel.swift in Sources */,
 				C991AEEEEDBFD0113C2E0328 /* SplashView.swift in Sources */,
@@ -766,8 +999,12 @@
 				ADA9A5D3FF7B65ABEA4E7E55 /* TimelineView.swift in Sources */,
 				AC1E87E5B6E13BC84D859085 /* TrailMapView.swift in Sources */,
 				5DBF65619016BEC747995F3D /* TripPlanningViews.swift in Sources */,
+				DAD81589286C9FCAD99B31B0 /* WatchConditionsAPI.swift in Sources */,
+				4E731F5BCF36FE9A7B6C2F31 /* WatchSyncModels.swift in Sources */,
+				A806D81443703F298F9CA700 /* WatchSyncService.swift in Sources */,
 				21687B27DE454C7DAEC8AFB3 /* WeatherCondition.swift in Sources */,
 				060F4509B588E0364A364E7F /* WeatherOverlayView.swift in Sources */,
+				3CC7A3BB8EB22D5787834321 /* WeekendRanking.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -777,6 +1014,8 @@
 			files = (
 				F9DECAB7DAA93D1469DC1E8B /* APIIntegrationTests.swift in Sources */,
 				46CA9DA10BF11578C7B4F5CF /* PowderChaserTests.swift in Sources */,
+				34B08941A99B28AC29F1E529 /* WatchSyncTests.swift in Sources */,
+				DFCB8F4F9E499350DFE7540E /* WeekendRankingTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -792,6 +1031,16 @@
 			isa = PBXTargetDependency;
 			target = 75584DA6AB52738ECF6D857C /* PowderChaser */;
 			targetProxy = E799AC84B43CDF65C9BC2D57 /* PBXContainerItemProxy */;
+		};
+		756214E71827DCB279BFA86C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 69F97BFFBC191A61AF3BDF0A /* PowderChaserWatchWidgets */;
+			targetProxy = 8703F5E3C688308AFE3285B6 /* PBXContainerItemProxy */;
+		};
+		B111F08A05638A3B5EE18FA9 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AA30BCE3CBFC4D23FF2363B6 /* PowderChaserWatch */;
+			targetProxy = 873FE970F1E4962FF0E2A315 /* PBXContainerItemProxy */;
 		};
 		F90AF0FF899A5598DEC05592 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -838,7 +1087,7 @@
 				CODE_SIGN_ENTITLEMENTS = PowderChaser/PowderChaser.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2026111801;
+				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = N324UX8D9M;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				INFOPLIST_FILE = PowderChaser/Info.plist;
@@ -853,6 +1102,28 @@
 				SDKROOT = iphoneos;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
 				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		18B471116CA78A419BD41EA1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = PowderChaserWatchWidgets/PowderChaserWatchWidgets.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = N324UX8D9M;
+				INFOPLIST_FILE = PowderChaserWatchWidgets/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 2.2.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.wouterdevriendt.snowtracker.watchkitapp.widgets;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
 			};
 			name = Debug;
 		};
@@ -902,7 +1173,7 @@
 				CODE_SIGN_ENTITLEMENTS = PowderChaserWidget/PowderChaserWidget.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2026111801;
+				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = N324UX8D9M;
 				INFOPLIST_FILE = PowderChaserWidget/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -937,6 +1208,26 @@
 			};
 			name = Release;
 		};
+		5D6D023902FB714867191FBF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = PowderChaserWatch/PowderChaserWatch.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = N324UX8D9M;
+				INFOPLIST_FILE = PowderChaserWatch/Info.plist;
+				MARKETING_VERSION = 2.2.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.wouterdevriendt.snowtracker.watchkitapp;
+				PRODUCT_MODULE_NAME = PowderChaserWatch;
+				PRODUCT_NAME = "Powder Chaser";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Debug;
+		};
 		6AE41BE0FDB4BA1BE1BE43B7 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -947,7 +1238,7 @@
 				CODE_SIGN_ENTITLEMENTS = PowderChaser/PowderChaser.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2026111801;
+				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = N324UX8D9M;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				INFOPLIST_FILE = PowderChaser/Info.plist;
@@ -965,9 +1256,31 @@
 			};
 			name = Release;
 		};
+		6B14295FDB24A0C8BBC5EA43 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = PowderChaserWatchWidgets/PowderChaserWatchWidgets.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = N324UX8D9M;
+				INFOPLIST_FILE = PowderChaserWatchWidgets/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 2.2.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.wouterdevriendt.snowtracker.watchkitapp.widgets;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Release;
+		};
 		7716B8C494CEB4FD44A3E1B8 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 5A17C0DE2026112800000006 /* Base.xcconfig */;
+			baseConfigurationReference = 64A6E5FFBF4C68932723656B /* Base.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
@@ -1017,10 +1330,10 @@
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = iphoneos;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_VERSION = 5.0;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
 			};
 			name = Release;
 		};
@@ -1046,7 +1359,7 @@
 		};
 		A4228AB454AD0233B03C992F /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 5A17C0DE2026112800000006 /* Base.xcconfig */;
+			baseConfigurationReference = 64A6E5FFBF4C68932723656B /* Base.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
@@ -1103,12 +1416,32 @@
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
 			};
 			name = Debug;
+		};
+		C0EC59291510D33EE5BC2A5E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = PowderChaserWatch/PowderChaserWatch.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = N324UX8D9M;
+				INFOPLIST_FILE = PowderChaserWatch/Info.plist;
+				MARKETING_VERSION = 2.2.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.wouterdevriendt.snowtracker.watchkitapp;
+				PRODUCT_MODULE_NAME = PowderChaserWatch;
+				PRODUCT_NAME = "Powder Chaser";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Release;
 		};
 		D9EFE80935F00526E94F580F /* Release */ = {
 			isa = XCBuildConfiguration;
@@ -1116,7 +1449,7 @@
 				CODE_SIGN_ENTITLEMENTS = PowderChaserWidget/PowderChaserWidget.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2026111801;
+				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = N324UX8D9M;
 				INFOPLIST_FILE = PowderChaserWidget/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -1152,6 +1485,15 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
+		379B5944F5ECD85CD99286EB /* Build configuration list for PBXNativeTarget "PowderChaserWatchWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				18B471116CA78A419BD41EA1 /* Debug */,
+				6B14295FDB24A0C8BBC5EA43 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 		472EC052809696039DAFAD04 /* Build configuration list for PBXNativeTarget "PowderChaserWidgetExtension" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -1170,6 +1512,15 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
+		B6E2F77389C1EFC8F774EC9F /* Build configuration list for PBXNativeTarget "PowderChaserWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5D6D023902FB714867191FBF /* Debug */,
+				C0EC59291510D33EE5BC2A5E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 		BA0B1B24F03B7C1826137D71 /* Build configuration list for PBXNativeTarget "PowderChaser" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -1182,6 +1533,14 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
+		2457536F1C6726F9E125F554 /* XCRemoteSwiftPackageReference "sentry-cocoa" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/getsentry/sentry-cocoa";
+			requirement = {
+				kind = exactVersion;
+				version = 8.58.4;
+			};
+		};
 		4D5F9CB6BDD4353788880ED9 /* XCRemoteSwiftPackageReference "Get" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/CreateAPI/Get.git";
@@ -1230,14 +1589,6 @@
 				minimumVersion = 5.8.0;
 			};
 		};
-		5A17C0DE2026112800000001 /* XCRemoteSwiftPackageReference "sentry-cocoa" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/getsentry/sentry-cocoa";
-			requirement = {
-				kind = exactVersion;
-				version = 8.58.4;
-			};
-		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -1261,6 +1612,11 @@
 			package = 67D3BDF69D4F1F8DD7B30866 /* XCRemoteSwiftPackageReference "keychain-swift" */;
 			productName = KeychainSwift;
 		};
+		7964D817DC9224A12159A886 /* Sentry */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2457536F1C6726F9E125F554 /* XCRemoteSwiftPackageReference "sentry-cocoa" */;
+			productName = Sentry;
+		};
 		82CAA6B1B3956F4B597A305C /* GoogleSignInSwift */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 746BD2EF857351F2251CD820 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */;
@@ -1280,11 +1636,6 @@
 			isa = XCSwiftPackageProductDependency;
 			package = B37977F2FB8028445E147828 /* XCRemoteSwiftPackageReference "Alamofire" */;
 			productName = Alamofire;
-		};
-		5A17C0DE2026112800000002 /* Sentry */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 5A17C0DE2026112800000001 /* XCRemoteSwiftPackageReference "sentry-cocoa" */;
-			productName = Sentry;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

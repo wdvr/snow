@@ -107,6 +107,8 @@ struct PowderChaserApp: App {
                 }
             }
             .task {
+                // Keep the Apple Watch app's favorites and units in sync
+                WatchSyncService.shared.start(conditions: snowConditionsManager, preferences: userPreferencesManager)
                 // Check for required app updates once per launch
                 await updateService.checkForUpdate()
             }
